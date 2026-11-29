@@ -4,99 +4,23 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ─── INTRO SOUND — plays once per session on page load ─── */
-  if (!sessionStorage.getItem('introSoundPlayed')) {
-    const introSound = new Audio('assets/sound/intro.mp3');
-    introSound.volume = 0.5;
-    const playSound = () => {
-      introSound.play().then(() => {
-        sessionStorage.setItem('introSoundPlayed', '1');
-      }).catch(() => {});
-      document.removeEventListener('click', playSound);
-      document.removeEventListener('keydown', playSound);
-    };
-    introSound.play().then(() => {
-      sessionStorage.setItem('introSoundPlayed', '1');
-    }).catch(() => {
-      // Browser blocked autoplay — wait for first interaction
-      document.addEventListener('click', playSound, { once: true });
-      document.addEventListener('keydown', playSound, { once: true });
+  const heroMotion = document.querySelector('[data-hero-motion]');
+  if (heroMotion) {
+    const video = document.getElementById(heroMotion.getAttribute('aria-controls'));
+    heroMotion.addEventListener('click', async () => {
+      if (!video.paused) {
+        video.pause();
+        return;
+      }
+      try {
+        await video.play();
+      } catch {
+        heroMotion.textContent = 'Video unavailable';
+      }
     });
+    video.addEventListener('play', () => { heroMotion.textContent = 'Pause background'; });
+    video.addEventListener('pause', () => { heroMotion.textContent = 'Play background'; });
   }
-
-  /* ─── SHUTTER CLICK SOUND — plays on every click ─── */
-  const shutterBase = new Audio('assets/sound/intro.mp3');
-  shutterBase.volume = 0.35;
-
-  document.addEventListener('click', () => {
-    const shot = shutterBase.cloneNode();
-    shot.volume = 0.35;
-    shot.play().catch(() => {});
-  });
-
-  /* ─── CURSOR INVERSION CIRCLE ─── */
-  const cursor = document.getElementById('cursorCircle');
-  let mouseX = 0, mouseY = 0;
-  let cursorX = 0, cursorY = 0;
-  let isMouseOnPage = false;
-
-  // Smooth cursor follow with lerp
-  function lerpCursor() {
-    const speed = 0.15;
-    cursorX += (mouseX - cursorX) * speed;
-    cursorY += (mouseY - cursorY) * speed;
-    cursor.style.left = cursorX + 'px';
-    cursor.style.top = cursorY + 'px';
-    requestAnimationFrame(lerpCursor);
-  }
-  lerpCursor();
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (!isMouseOnPage) {
-      isMouseOnPage = true;
-      cursor.classList.add('active');
-      // Snap to position instantly on first move
-      cursorX = mouseX;
-      cursorY = mouseY;
-    }
-  });
-
-  document.addEventListener('mouseleave', () => {
-    isMouseOnPage = false;
-    cursor.classList.remove('active');
-  });
-
-  document.addEventListener('mouseenter', () => {
-    isMouseOnPage = true;
-    cursor.classList.add('active');
-  });
-
-  // Grow cursor on hoverable elements
-  const hoverTargets = 'a, button, .service-card, .cta-btn, .clients-track span:not(.sep)';
-
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest(hoverTargets)) {
-      cursor.classList.add('hovering');
-    }
-  });
-
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest(hoverTargets)) {
-      cursor.classList.remove('hovering');
-    }
-  });
-
-  // Shrink on click
-  document.addEventListener('mousedown', () => {
-    cursor.classList.add('clicking');
-  });
-
-  document.addEventListener('mouseup', () => {
-    cursor.classList.remove('clicking');
-  });
-
 
   /* ─── SCROLL PROGRESS BAR ───
      Not every page has the bar (journey.html has no header rail), so bail
@@ -163,24 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.1 });
 
   cards.forEach(card => cardObserver.observe(card));
-
-
-  /* ─── VIEWFINDER CLEANUP ─── */
-  const vf = document.getElementById('viewfinder');
-  if (vf) {
-    setTimeout(() => {
-      vf.style.display = 'none';
-    }, 4500);
-  }
-
-
-  /* ─── PAGE LOADER CLEANUP ─── */
-  const loader = document.getElementById('pageLoader');
-  if (loader) {
-    setTimeout(() => {
-      loader.style.display = 'none';
-    }, 2000);
-  }
 
 
   /* ─── HEADER SCROLL EFFECT ─── */

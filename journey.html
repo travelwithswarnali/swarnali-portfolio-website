@@ -68,13 +68,13 @@
     letter-spacing: 0.4em; text-transform: uppercase;
     color: var(--mj-amber); display: block; margin-bottom: 16px;
   }
-  .jmap-title h1 {
+  .jmap-title .jmap-heading {
     font-family: var(--font-display);
     font-size: clamp(2.6rem, 7vw, 5.5rem);
     font-weight: 300; line-height: 1; letter-spacing: -0.02em;
     color: var(--mj-ink); margin: 0 0 20px;
   }
-  .jmap-title h1 em { font-style: italic; color: var(--mj-amber); }
+  .jmap-title .jmap-heading em { font-style: italic; color: var(--mj-amber); }
   .jmap-title p {
     font-family: var(--font-display); font-style: italic; font-weight: 300;
     font-size: clamp(1rem, 1.8vw, 1.35rem);
@@ -408,25 +408,63 @@
     })();
   </script>
 
-  <div id="cursorCircle" class="cursor-circle"></div>
 
   <header class="site-header">
     <a href="index.html" class="logo logo-rec">
       <span class="rec-dot"></span> Roll No. <span class="slash">/</span> 24
     </a>
-    <nav>
+    <nav aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="index.html">Index</a></li>
+        <li><a href="index.html">Home</a></li>
         <li><a href="films.html">Films</a></li>
         <li><a href="festivals.html">Festivals</a></li>
         <li><a href="journey.html" class="active" aria-current="page">Journey</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a href="contact.html" class="hire-link">Hire</a>
+    <a href="contact.html" class="hire-link">Enquire</a>
   </header>
 
   <main class="mj">
+
+    <section class="portfolio-selected portfolio-journey-intro">
+      <p>Swarnali Chakraborty · Creative direction</p>
+      <h1>Stories built with brands.</h1>
+    </section>
+
+    <!-- ═══════════ SELECTED CASE STUDIES ═══════════ -->
+    <section class="mj-cases" id="selected-campaigns" aria-labelledby="campaigns-title">
+      <div class="mj-cases-inner">
+        <div class="mj-cases-head">
+          <h2 id="campaigns-title">Selected campaigns</h2>
+          <p>Brand campaigns and creative work across travel and education.</p>
+        </div>
+        <div class="mj-cases-grid">
+          <article class="mj-case">
+            <div class="mj-case-img">
+              <img src="assets/scapia-leapyear.jpg" width="800" height="600"
+                   alt="Still from the Scapia Leap Year campaign film" loading="lazy" decoding="async" />
+            </div>
+            <div class="mj-case-body">
+              <span class="mj-case-brand">Scapia</span>
+              <span class="mj-case-title">Brand Campaign</span>
+            </div>
+          </article>
+          <article class="mj-case">
+            <div class="mj-case-body">
+              <span class="mj-case-brand">Exploro Club</span>
+              <span class="mj-case-title">Brand Building</span>
+            </div>
+          </article>
+          <article class="mj-case">
+            <div class="mj-case-body">
+              <span class="mj-case-brand">Unacademy</span>
+              <span class="mj-case-title">Social Campaign</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- ═══════════ THE CAREER MAP ═══════════
          Oldest role sits deepest in the frame; the route walks
@@ -437,7 +475,7 @@
 
         <div class="jmap-title" id="jmapTitle">
           <span class="jmap-eyebrow">My</span>
-          <h1>Marketing<br><em>Journey</em></h1>
+          <h2 class="jmap-heading">Marketing<br><em>Journey</em></h2>
           <p>Different brands, different worlds.<br>Same love for stories.</p>
         </div>
 
@@ -458,50 +496,6 @@
 
     <!-- Readable fallback: no JS, or reduced motion -->
     <div class="jmap-static-list" id="jmapStaticList"></div>
-
-    <!-- ═══════════ SELECTED CASE STUDIES ═══════════ -->
-    <section class="mj-cases" aria-label="Selected case studies">
-      <div class="mj-cases-inner">
-        <div class="mj-cases-head">
-          <h2>Selected Case Studies</h2>
-          <p>A few stories I'm proud to be part of.</p>
-        </div>
-        <div class="mj-cases-grid">
-          <a class="mj-case" href="contact.html">
-            <div class="mj-case-img">
-              <img src="assets/scapia-leapyear.jpg" width="800" height="600"
-                   alt="Still from the Scapia Leap Year campaign film" loading="lazy" decoding="async" />
-            </div>
-            <div class="mj-case-body">
-              <span class="mj-case-brand">Scapia</span>
-              <span class="mj-case-title">Brand Campaign <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <!-- PLACEHOLDER imagery — replace with approved Exploro Club visuals -->
-          <a class="mj-case" href="contact.html">
-            <div class="mj-case-img">
-              <img src="assets/journey/exploro-01.jpg" width="800" height="600"
-                   alt="Travel expedition photograph" loading="lazy" decoding="async" data-placeholder="true" />
-            </div>
-            <div class="mj-case-body">
-              <span class="mj-case-brand">Exploro Club</span>
-              <span class="mj-case-title">Brand Building <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <!-- PLACEHOLDER imagery — replace with approved Unacademy visuals -->
-          <a class="mj-case" href="contact.html">
-            <div class="mj-case-img">
-              <img src="assets/film/thumbs/film-02.jpg" width="800" height="600"
-                   alt="Social campaign frame" loading="lazy" decoding="async" data-placeholder="true" />
-            </div>
-            <div class="mj-case-body">
-              <span class="mj-case-brand">Unacademy</span>
-              <span class="mj-case-title">Social Campaign <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- ═══════════ OUTSIDE OFFICE HOURS ═══════════ -->
     <section class="outside-hours">
