@@ -298,15 +298,15 @@
       transition: opacity 0.28s ease;
     }
 
-    .theyyam-story.in-transition .fest-gallery-main,
-    .theyyam-story.in-transition .fest-filmstrip,
-    .theyyam-story.in-transition .fest-details,
-    .theyyam-story.in-transition .fest-close {
+    .in-transition .fest-gallery-main,
+    .in-transition .fest-filmstrip,
+    .in-transition .fest-details,
+    .in-transition .fest-close {
       opacity: 0;
     }
 
-    .fest-overlay.theyyam-story.in-transition .fest-overlay-inner,
-    .fest-overlay.theyyam-story.in-transition .fest-close {
+    .fest-overlay.in-transition .fest-overlay-inner,
+    .fest-overlay.in-transition .fest-close {
       pointer-events: none;
     }
 
@@ -1245,7 +1245,7 @@
       previousOverflow = document.body.style.overflow;
       storyFilm.hidden = !isStory;
       overlay.classList.toggle('theyyam-story', isStory);
-      overlay.classList.toggle('in-transition', isStory && !reducedMotion.matches && !!sourcePhoto?.naturalWidth);
+      overlay.classList.toggle('in-transition', !reducedMotion.matches && !!sourcePhoto?.naturalWidth);
 
       festTag.textContent     = data.tag;
       festName.textContent    = data.name;
@@ -1424,7 +1424,7 @@
       archive.forEach(section => { section.inert = true; });
 
       if (overlay.classList.contains('in-transition')) {
-        await moveStoryPhoto(sourcePhoto, origin, gallery.querySelector('.fest-gallery-main').getBoundingClientRect(), 450);
+        await moveStoryPhoto(sourcePhoto, origin, gallery.querySelector('.fest-gallery-main')?.getBoundingClientRect(), 450);
         if (!closingFestival) overlay.classList.remove('in-transition');
       }
     }
@@ -1438,7 +1438,7 @@
       const targetPhoto = storySource?.querySelector('img');
       const sourcePhoto = overlay.querySelector('.fest-gallery-main');
       const from = sourcePhoto?.getBoundingClientRect();
-      if (activeFestival === 'theyyam' && !reducedMotion.matches && targetPhoto?.naturalWidth &&
+      if (!reducedMotion.matches && targetPhoto?.naturalWidth &&
           from?.bottom > 0 && from.top < window.innerHeight) {
         overlay.classList.add('in-transition');
         overlay.classList.remove('open');

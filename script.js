@@ -347,3 +347,59 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('DOMContentLoaded', function () { scan(); });
   }
 })();
+
+/* Editorial motion. Keep each effect independent of the page's layout transforms. */
+document.addEventListener('DOMContentLoaded', () => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !Element.prototype.animate || !window.IntersectionObserver) return;
+
+  const easing = 'cubic-bezier(.22, 1, .36, 1)';
+  const animations = new Set();
+
+  function animate(element, frames, options) {
+    if (motion.matches) return;
+    const animation = element.animate(frames, { easing, ...options });
+    animations.add(animation);
+    animation.finished.then(
+      () => animations.delete(animation),
+      () => animations.delete(animation)
+    );
+  }
+
+  const opening = document.querySelector(
+    '.home-hero-content, .hero-inner, .jmap-title, .contact-hero-copy'
+  );
+  if (opening) {
+    Array.from(opening.children).forEach((element, index) => {
+      animate(element, [
+        { clipPath: 'inset(0 0 100% 0)', translate: '0 2rem' },
+        { clipPath: 'inset(0)', translate: '0 0' }
+      ], { duration: 1050, delay: 640 + 100 * index, fill: 'backwards' });
+    });
+  }
+
+  const chapters = document.querySelectorAll([
+    '.home-about-left', '.home-about-right', '.scroll-reel-hud', '.home-explore .explore-link',
+    '.film-card .film-card-info', '.approach-text', '.approach-specs',
+    '.carousel-label', '.carousel-nav', '.mj-cases-head', '.mj-case-img',
+    '.oh-header', '.oh-item', '.contact-details .detail-row', '.contact-form .form-group',
+    '.cta h3', '.footer-grid > *'
+  ].join(', '));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach(({ target }, index) => {
+      observer.unobserve(target);
+      if (target.contains(document.activeElement)) return;
+      const image = target.matches('.home-about-right, .mj-case-img');
+      animate(target, [
+        { clipPath: image ? 'inset(100% 0 0 0)' : 'inset(0 0 85% 0)', translate: '0 1.4rem' },
+        { clipPath: 'inset(0)', translate: '0 0' }
+      ], { duration: image ? 1000 : 720, delay: Math.min(index, 4) * 75, fill: 'backwards' });
+    });
+  }, { threshold: 0.18 });
+
+  chapters.forEach(element => observer.observe(element));
+  motion.addEventListener('change', event => {
+    if (event.matches) animations.forEach(animation => animation.cancel());
+  });
+});

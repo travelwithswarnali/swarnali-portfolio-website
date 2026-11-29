@@ -289,6 +289,9 @@
     }
 
     .film-overlay.open { opacity: 1; pointer-events: all; }
+    @media (prefers-reduced-motion: reduce) {
+      .film-overlay { transition: none; }
+    }
 
     .film-overlay-inner {
       position: relative;
@@ -299,7 +302,9 @@
     .film-overlay-inner video {
       display: block;
       width: 100%;
-      max-height: 85vh;
+      max-height: 78vh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
       background: #000;
     }
 
@@ -324,8 +329,9 @@
     .film-overlay-inner iframe {
       display: block;
       width: 100%;
-      height: 56.25vw;
-      max-height: 85vh;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-height: 78vh;
       border: none;
       background: #000;
     }
@@ -713,7 +719,7 @@
   </footer>
 
   <!-- Video overlay -->
-  <div class="film-overlay" id="filmOverlay">
+  <div class="film-overlay" id="filmOverlay" inert role="dialog" aria-modal="true" aria-label="Film player">
     <div class="film-overlay-inner">
       <button class="film-overlay-close" id="filmOverlayClose">✕ &nbsp;Close</button>
       <video id="filmOverlayVideo" controls playsinline></video>
@@ -725,13 +731,45 @@
     const overlay  = document.getElementById('filmOverlay');
     const overlayVideo = document.getElementById('filmOverlayVideo');
     const closeBtn = document.getElementById('filmOverlayClose');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let activeCard;
+    let posterTransition;
+
+    function movePoster(poster, from, to, opening) {
+      posterTransition?.cancel();
+      if (reduceMotion.matches || !poster?.naturalWidth || !poster.animate ||
+          !from.width || !from.height || !to.width || !to.height) return;
+
+      const still = new Image();
+      still.alt = '';
+      still.setAttribute('aria-hidden', 'true');
+      still.src = poster.currentSrc || poster.src;
+      Object.assign(still.style, {
+        position: 'fixed', zIndex: '2147483647', pointerEvents: 'none',
+        top: to.top + 'px', left: to.left + 'px',
+        width: to.width + 'px', height: to.height + 'px',
+        objectFit: 'cover', transformOrigin: 'top left'
+      });
+      document.body.append(still);
+      const animation = still.animate([
+        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+        { transform: 'none', offset: 0.8 },
+        { transform: 'none', opacity: opening ? 0 : 1 }
+      ], { duration: opening ? 620 : 460, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      posterTransition = animation;
+      animation.finished.then(() => still.remove(), () => still.remove());
+    }
+
+    reduceMotion.addEventListener('change', event => {
+      if (event.matches) posterTransition?.cancel();
+    });
 
     document.querySelectorAll('.film-card--playable').forEach(card => {
       const preview = card.querySelector('.film-preview');
 
       /* Hover: play 3-sec looping silent preview */
       card.addEventListener('mouseenter', () => {
-        if (!preview) return;
+        if (!preview || reduceMotion.matches) return;
         preview.currentTime = 0;
         preview.play().catch(() => {});
 
@@ -748,8 +786,23 @@
       });
 
       /* Click: open full overlay */
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        card.click();
+      });
       card.addEventListener('click', () => {
-        if (preview) { preview.pause(); preview.currentTime = 0; }
+        if (activeCard) return;
+        activeCard = card;
+        const poster = card.querySelector('.film-poster');
+        const from = poster.getBoundingClientRect();
+        if (preview) {
+          clearInterval(preview._loopTimer);
+          preview.pause();
+          preview.currentTime = 0;
+        }
 
         const inner = document.querySelector('.film-overlay-inner');
 
@@ -770,22 +823,37 @@
           overlayVideo.style.display = 'block';
           overlayVideo.src = card.dataset.video;
           overlayVideo.load();
-          overlayVideo.play();
+          overlayVideo.play().catch(() => {});
         }
 
+        overlay.inert = false;
         overlay.classList.add('open');
         document.body.style.overflow = 'hidden';
+        const player = inner.querySelector(card.dataset.type === 'iframe' ? 'iframe' : 'video');
+        movePoster(poster, from, player.getBoundingClientRect(), true);
+        closeBtn.focus({ preventScroll: true });
       });
     });
 
     function closeOverlay() {
+      if (!activeCard) return;
+      const card = activeCard;
+      activeCard = null;
+      const poster = card.querySelector('.film-poster');
+      const player = card.dataset.type === 'iframe'
+        ? document.getElementById('filmOverlayIframe')
+        : overlayVideo;
+      const from = player.getBoundingClientRect();
       overlay.classList.remove('open');
+      overlay.inert = true;
       overlayVideo.pause();
       overlayVideo.src = '';
       const iframe = document.getElementById('filmOverlayIframe');
       if (iframe) { iframe.src = ''; iframe.style.display = 'none'; }
       overlayVideo.style.display = 'block';
       document.body.style.overflow = '';
+      card.focus({ preventScroll: true });
+      movePoster(poster, from, poster.getBoundingClientRect(), false);
     }
 
     closeBtn.addEventListener('click', closeOverlay);

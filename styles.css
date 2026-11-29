@@ -893,3 +893,35 @@ body::after {
   .img-fade { transition: none; }
   .is-img-loading::after { animation: none; opacity: 0.4; }
 }
+
+/* Motion accents for image-led pages. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-video,
+  .films-hero-video {
+    animation: portfolio-opening-frame 2.4s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .scroll-progress {
+    transition: width 90ms linear;
+  }
+
+  @keyframes portfolio-opening-frame {
+    from { scale: 1.12; }
+    to { scale: 1; }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-explore .explore-arrow,
+  .mj-case .mj-case-img img {
+    transition: scale 550ms cubic-bezier(.22, 1, .36, 1), translate 550ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .home-explore .explore-link:hover .explore-arrow {
+    translate: 0.65rem 0;
+  }
+
+  .mj-case:hover .mj-case-img img {
+    scale: 1.07;
+  }
+}
