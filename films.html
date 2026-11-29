@@ -333,54 +333,71 @@
 </head>
 <body>
 
+  <div id="cursorCircle" class="cursor-circle"></div>
 
+  <div id="pageLoader" class="page-loader">
+    <span>Loading reel...</span>
+  </div>
 
-
+  <div class="viewfinder" id="viewfinder">
+    <div class="vf-corner tl"></div>
+    <div class="vf-corner tr"></div>
+    <div class="vf-corner bl"></div>
+    <div class="vf-corner br"></div>
+    <div class="vf-rec"><span class="rec-dot"></span> REC <span class="vf-timecode">00:00:01:14</span></div>
+    <div class="vf-top-right"><span>XAVC S 4K</span><span>24p</span><span>120Mbps</span></div>
+    <div class="vf-center"></div>
+    <div class="vf-af">AF-C</div>
+    <div class="vf-scene-title">Films</div>
+    <div class="vf-battery"><span>▮▮▮▯ 71%</span><span>SD 214GB</span></div>
+    <div class="vf-frame-label">50mm GM</div>
+    <div class="vf-info"><span>FE 50mm F1.2 GM</span><span>Sony α7 IV</span></div>
+    <div class="vf-settings"><span>S</span><span>1/50</span><span>F1.8</span><span>ISO 3200</span></div>
+    <div class="vf-meter"><span>-2</span><div class="vf-meter-bar"><div class="vf-meter-fill"></div></div><span>+2</span></div>
+  </div>
 
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <header class="site-header">
     <a href="index.html" class="logo logo-rec">
-      <span class="rec-dot" aria-hidden="true"></span> Roll No. 24
+      <span class="rec-dot"></span> REC
     </a>
-    <nav aria-label="Primary">
+    <nav>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="films.html" class="active" aria-current="page">Films</a></li>
+        <li><a href="index.html">Index</a></li>
+        <li><a href="films.html" class="active">Films</a></li>
         <li><a href="festivals.html">Festivals</a></li>
         <li><a href="journey.html">Journey</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a href="contact.html" class="hire-link">Enquire</a>
+    <a href="contact.html" class="hire-link">Hire</a>
   </header>
 
   <main>
 
     <section class="hero">
-      <video id="films-hero-video" class="films-hero-video" aria-hidden="true" muted loop playsinline preload="none" poster="assets/web/IMG_2338.PNG">
+      <video class="films-hero-video" autoplay muted loop playsinline preload="auto" poster="assets/web/IMG_2338.PNG">
         <source src="assets/varanasi.mp4" type="video/mp4">
       </video>
       <div class="films-hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-inner">
-          <p class="hero-tag">Documentary films &amp; visual stories</p>
+          <p class="hero-tag">Roll · 02 / Films</p>
           <h1 class="hero-title">
             Stories told<br>
             <span class="italic-accent">in frames.</span>
           </h1>
         </div>
       </div>
-      <button class="portfolio-motion" type="button" data-hero-motion aria-controls="films-hero-video">Play background</button>
     </section>
 
-    <div class="films-grid-wrap" id="selected-films">
-      <h2 class="portfolio-section-title">Selected films</h2>
+    <div class="films-grid-wrap">
       <div class="films-grid">
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Video-81.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-01.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-81.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Video-81.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">01</span>
@@ -398,7 +415,7 @@
 
         <div class="film-card film-card--playable reveal-card" id="dance-of-god" data-video="assets/film/Video-656.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-02.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-656.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Video-656.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">02</span>
@@ -416,7 +433,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Video-423.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-03.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-423.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Video-423.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">03</span>
@@ -434,7 +451,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Video-199.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-04.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-199.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Video-199.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">04</span>
@@ -452,7 +469,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Paytm insider concert - Ibuiltthesky.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-05.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Paytm insider concert - Ibuiltthesky.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Paytm insider concert - Ibuiltthesky.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">05</span>
@@ -470,7 +487,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Unmapped - vietnam movie.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-06.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Unmapped - vietnam movie.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Unmapped - vietnam movie.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">06</span>
@@ -488,7 +505,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Indain ocean.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-07.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Indain ocean.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Indain ocean.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">07</span>
@@ -506,7 +523,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Shankar mahadevan.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-08.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Shankar mahadevan.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Shankar mahadevan.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">08</span>
@@ -524,7 +541,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Biswa kalyan.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-09.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Biswa kalyan.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Biswa kalyan.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">09</span>
@@ -542,7 +559,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/when chai met toast.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-10.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/when chai met toast.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/when chai met toast.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">10</span>
@@ -560,7 +577,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Kalari[ayattu.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-11.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Kalari[ayattu.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Kalari[ayattu.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">11</span>
@@ -596,7 +613,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Product led offline activity.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-13.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Product led offline activity.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Product led offline activity.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">13</span>
@@ -614,7 +631,7 @@
 
         <div class="film-card film-card--playable reveal-card" data-video="assets/film/Product led - Visa shoot.mp4">
           <img class="film-poster" src="assets/film/thumbs/film-14.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Product led - Visa shoot.mp4" muted loop playsinline preload="none"></video>
+          <video class="film-preview" src="assets/film/Product led - Visa shoot.mp4" muted loop playsinline preload="metadata"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">14</span>
@@ -709,13 +726,12 @@
     const overlayVideo = document.getElementById('filmOverlayVideo');
     const closeBtn = document.getElementById('filmOverlayClose');
 
-    const cards = Array.from(document.querySelectorAll('.film-card--playable'));
-    cards.forEach(card => {
+    document.querySelectorAll('.film-card--playable').forEach(card => {
       const preview = card.querySelector('.film-preview');
 
       /* Hover: play 3-sec looping silent preview */
       card.addEventListener('mouseenter', () => {
-        if (!preview || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!preview) return;
         preview.currentTime = 0;
         preview.play().catch(() => {});
 
@@ -732,15 +748,6 @@
       });
 
       /* Click: open full overlay */
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', 'Play ' + card.querySelector('h3').textContent.trim());
-      card.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          card.click();
-        }
-      });
       card.addEventListener('click', () => {
         if (preview) { preview.pause(); preview.currentTime = 0; }
 
@@ -763,18 +770,15 @@
           overlayVideo.style.display = 'block';
           overlayVideo.src = card.dataset.video;
           overlayVideo.load();
-          overlayVideo.play().catch(() => {});
+          overlayVideo.play();
         }
 
         overlay.classList.add('open');
-        overlay.dataset.returnFocus = String(cards.indexOf(card));
-        closeBtn.focus();
         document.body.style.overflow = 'hidden';
       });
     });
 
     function closeOverlay() {
-      if (!overlay.classList.contains('open')) return;
       overlay.classList.remove('open');
       overlayVideo.pause();
       overlayVideo.src = '';
@@ -782,7 +786,6 @@
       if (iframe) { iframe.src = ''; iframe.style.display = 'none'; }
       overlayVideo.style.display = 'block';
       document.body.style.overflow = '';
-      cards[Number(overlay.dataset.returnFocus)]?.focus();
     }
 
     closeBtn.addEventListener('click', closeOverlay);

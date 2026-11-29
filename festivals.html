@@ -638,26 +638,45 @@
 </head>
 <body>
 
+  <div id="cursorCircle" class="cursor-circle"></div>
 
+  <div id="pageLoader" class="page-loader">
+    <span>Loading reel...</span>
+  </div>
 
-
+  <div class="viewfinder" id="viewfinder">
+    <div class="vf-corner tl"></div>
+    <div class="vf-corner tr"></div>
+    <div class="vf-corner bl"></div>
+    <div class="vf-corner br"></div>
+    <div class="vf-rec"><span class="rec-dot"></span> REC <span class="vf-timecode">00:00:02:08</span></div>
+    <div class="vf-top-right"><span>XAVC S 4K</span><span>24p</span><span>120Mbps</span></div>
+    <div class="vf-center"></div>
+    <div class="vf-af">AF-C</div>
+    <div class="vf-scene-title">Festivals</div>
+    <div class="vf-battery"><span>▮▮▮▯ 82%</span><span>SD 214GB</span></div>
+    <div class="vf-frame-label">85mm GM</div>
+    <div class="vf-info"><span>FE 85mm F1.4 GM</span><span>Sony α7 IV</span></div>
+    <div class="vf-settings"><span>A</span><span>1/800</span><span>F1.4</span><span>ISO 1600</span></div>
+    <div class="vf-meter"><span>-2</span><div class="vf-meter-bar"><div class="vf-meter-fill"></div></div><span>+2</span></div>
+  </div>
 
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <header class="site-header">
     <a href="index.html" class="logo logo-rec">
-      <span class="rec-dot" aria-hidden="true"></span> Roll No. 24
+      <span class="rec-dot"></span> REC
     </a>
-    <nav aria-label="Primary">
+    <nav>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Index</a></li>
         <li><a href="films.html">Films</a></li>
-        <li><a href="festivals.html" class="active" aria-current="page">Festivals</a></li>
+        <li><a href="festivals.html" class="active">Festivals</a></li>
         <li><a href="journey.html">Journey</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a href="contact.html" class="hire-link">Enquire</a>
+    <a href="contact.html" class="hire-link">Hire</a>
   </header>
 
   <main>
@@ -672,9 +691,11 @@
             Where culture<br>comes <span class="italic-accent">alive.</span>
           </h1>
           <p class="hero-subtitle">
-            A photographic archive of ritual, celebration, and everyday life across India.
+            India is a living, breathing mosaic of traditions.<br>
+            Thousands of festivals. Countless stories.<br>
+            Many still waiting to be seen.
           </p>
-          <a class="portfolio-button" href="#carouselSection">Explore the festival archive</a>
+          <p class="hero-frontrow">This is my front row.</p>
         </div>
       </div>
     </section>
@@ -682,9 +703,10 @@
     <!-- ── 3D Festival Carousel ── -->
     <section class="carousel-section" id="carouselSection">
       <div class="carousel-hud">
-        <span>Festival archive</span>
+        <span>FESTIVAL.ARCHIVE // 15 STORIES</span>
+        <span>DRAG TO ROTATE · CLICK TO ENTER</span>
       </div>
-      <p class="carousel-label">Festival stories</p>
+      <p class="carousel-label">The Wardrobe</p>
       <div class="carousel-scene-wrap" id="carouselWrap">
         <div class="carousel-scene" id="carouselScene"></div>
       </div>
@@ -696,7 +718,7 @@
     </section>
 
     <section class="cta">
-      <h3 class="reveal">Bring your festival to the screen.</h3>
+      <h3 class="reveal">Covering an event?</h3>
       <a href="contact.html" class="cta-btn reveal">Get in touch →</a>
     </section>
 
