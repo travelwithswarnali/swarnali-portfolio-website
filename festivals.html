@@ -14,14 +14,14 @@
   <meta property="og:site_name"   content="Roll No. 24" />
   <meta property="og:title"       content="Festival Photography — Roll No. 24 · Swarnali Chakraborty" />
   <meta property="og:description" content="Festival photography across India — Theyyam, Hornbill, Durga Puja, Holi and more. Documentary coverage by Swarnali Chakraborty." />
-  <meta property="og:image"       content="https://travelwithswarnali.in/assets/NAV01978.JPG" />
+  <meta property="og:image"       content="https://travelwithswarnali.in/assets/web/NAV01978.JPG" />
   <meta property="og:locale"      content="en_IN" />
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Festival Photography — Roll No. 24 · Swarnali Chakraborty" />
   <meta name="twitter:description" content="Festival photography across India — Theyyam, Hornbill, Durga Puja, Holi and more. Documentary coverage by Swarnali Chakraborty." />
-  <meta name="twitter:image"       content="https://travelwithswarnali.in/assets/NAV01978.JPG" />
+  <meta name="twitter:image"       content="https://travelwithswarnali.in/assets/web/NAV01978.JPG" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -143,6 +143,9 @@
       margin-left: -100px;
       margin-top: -140px;
       overflow: hidden;
+      padding: 0;
+      text-align: left;
+      background: var(--bg);
       cursor: pointer;
       border: 1px solid rgba(255,255,255,0.055);
       border-radius: 2px;
@@ -283,6 +286,60 @@
     .fest-overlay.open .fest-overlay-inner {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .fest-overlay.theyyam-story .fest-overlay-inner {
+      transform: none;
+      transition: none;
+    }
+
+    .theyyam-story .fest-details,
+    .theyyam-story .fest-filmstrip {
+      transition: opacity 0.28s ease;
+    }
+
+    .theyyam-story.in-transition .fest-gallery-main,
+    .theyyam-story.in-transition .fest-filmstrip,
+    .theyyam-story.in-transition .fest-details,
+    .theyyam-story.in-transition .fest-close {
+      opacity: 0;
+    }
+
+    .fest-overlay.theyyam-story.in-transition .fest-overlay-inner,
+    .fest-overlay.theyyam-story.in-transition .fest-close {
+      pointer-events: none;
+    }
+
+    .fest-photo-in-flight {
+      position: fixed;
+      z-index: 1001;
+      object-fit: cover;
+      border-radius: 2px;
+      pointer-events: none;
+      max-width: none;
+    }
+
+    .carousel-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .theyyam-story .fest-gallery-main { touch-action: pan-y; }
+    .theyyam-film {
+      color: var(--primary);
+      display: inline-block;
+      margin: 0 0 24px;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+    .theyyam-film[hidden] { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fest-overlay.theyyam-story,
+      .fest-overlay.theyyam-story .fest-close,
+      .theyyam-story .fest-details,
+      .theyyam-story .fest-filmstrip,
+      .theyyam-story .fest-gallery-main-img { transition: none; }
     }
 
     /* Close button */
@@ -625,7 +682,7 @@
   <main>
 
     <section class="hero">
-      <img class="hero-img" src="assets/IMG_2338.PNG" alt="" style="object-fit:cover;object-position:center;" />
+      <img class="hero-img" src="assets/web/IMG_2338.PNG" alt="" style="object-fit:cover;object-position:center;" />
       <div class="festivals-hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-inner">
@@ -693,12 +750,12 @@
 
   <!-- ── Image fullscreen viewer ── -->
   <div class="fest-fullscreen-overlay" id="festFullscreen">
-    <img class="fest-fullscreen-img" id="festFullscreenImg" src="" alt="">
+    <img class="fest-fullscreen-img" id="festFullscreenImg" src="" alt="" data-img-swap>
     <button class="fest-fullscreen-close" id="festFullscreenClose">✕ &nbsp; ESC</button>
   </div>
 
   <!-- ── Festival full-screen overlay ── -->
-  <div class="fest-overlay" id="festOverlay" aria-modal="true" role="dialog" aria-hidden="true">
+  <div class="fest-overlay" id="festOverlay" aria-modal="true" role="dialog" aria-labelledby="festName" aria-hidden="true" inert>
     <button class="fest-close" id="festClose">✕ &nbsp;Close</button>
     <div class="fest-overlay-inner">
 
@@ -713,6 +770,7 @@
         <h2 class="fest-details-name" id="festName"></h2>
         <p class="fest-details-tagline" id="festTagline"></p>
         <p class="fest-details-desc" id="festDesc"></p>
+        <a class="theyyam-film" id="theyyamFilm" href="films.html#dance-of-god" hidden>Watch Dance of God</a>
         <div class="fest-meta" id="festMeta"></div>
       </div>
 
@@ -738,7 +796,7 @@
           { label: 'Type',   value: 'Ritual' },
         ],
         photos: [
-          'assets/Festival photos/faguli festival/DSC04985.JPG',
+          'assets/web/Festival photos/faguli festival/DSC04985.JPG',
         ],
       },
       wari: {
@@ -752,25 +810,25 @@
           { label: 'Type',   value: 'Pilgrimage · Cultural' },
         ],
         photos: [
-          'assets/Festival photos/wari festival/DSC04355.JPG',
-          'assets/Festival photos/wari festival/DSC04373.JPG',
-          'assets/Festival photos/wari festival/DSC04407.JPG',
-          'assets/Festival photos/wari festival/DSC04428.JPG',
-          'assets/Festival photos/wari festival/DSC04505.JPG',
-          'assets/Festival photos/wari festival/DSC04509.JPG',
-          'assets/Festival photos/wari festival/DSC04514.JPG',
-          'assets/Festival photos/wari festival/DSC04655.JPG',
-          'assets/Festival photos/wari festival/DSC05092.JPG',
-          'assets/Festival photos/wari festival/DSC05105.JPG',
-          'assets/Festival photos/wari festival/DSC05287.JPG',
-          'assets/Festival photos/wari festival/DSC05391.JPG',
-          'assets/Festival photos/wari festival/DSC05403.JPG',
-          'assets/Festival photos/wari festival/DSC05498.JPG',
-          'assets/Festival photos/wari festival/DSC05592.JPG',
-          'assets/Festival photos/wari festival/post 10.JPG',
-          'assets/Festival photos/wari festival/post 5.JPG',
-          'assets/Festival photos/wari festival/post 7.JPG',
-          'assets/Festival photos/wari festival/story 6.JPG',
+          'assets/web/Festival photos/wari festival/DSC04355.JPG',
+          'assets/web/Festival photos/wari festival/DSC04373.JPG',
+          'assets/web/Festival photos/wari festival/DSC04407.JPG',
+          'assets/web/Festival photos/wari festival/DSC04428.JPG',
+          'assets/web/Festival photos/wari festival/DSC04505.JPG',
+          'assets/web/Festival photos/wari festival/DSC04509.JPG',
+          'assets/web/Festival photos/wari festival/DSC04514.JPG',
+          'assets/web/Festival photos/wari festival/DSC04655.JPG',
+          'assets/web/Festival photos/wari festival/DSC05092.JPG',
+          'assets/web/Festival photos/wari festival/DSC05105.JPG',
+          'assets/web/Festival photos/wari festival/DSC05287.JPG',
+          'assets/web/Festival photos/wari festival/DSC05391.JPG',
+          'assets/web/Festival photos/wari festival/DSC05403.JPG',
+          'assets/web/Festival photos/wari festival/DSC05498.JPG',
+          'assets/web/Festival photos/wari festival/DSC05592.JPG',
+          'assets/web/Festival photos/wari festival/post 10.JPG',
+          'assets/web/Festival photos/wari festival/post 5.JPG',
+          'assets/web/Festival photos/wari festival/post 7.JPG',
+          'assets/web/Festival photos/wari festival/story 6.JPG',
         ],
       },
       ganesh: {
@@ -784,11 +842,11 @@
           { label: 'Type',   value: 'Cultural' },
         ],
         photos: [
-          'assets/Festival photos/Ganesh festival/DSC_0439.JPG',
-          'assets/Festival photos/Ganesh festival/DSC_2598.JPG',
-          'assets/Festival photos/Ganesh festival/DSC_3178.JPG',
-          'assets/Festival photos/Ganesh festival/DSC09522.JPG',
-          'assets/Festival photos/Ganesh festival/SPI03077.JPG',
+          'assets/web/Festival photos/Ganesh festival/DSC_0439.JPG',
+          'assets/web/Festival photos/Ganesh festival/DSC_2598.JPG',
+          'assets/web/Festival photos/Ganesh festival/DSC_3178.JPG',
+          'assets/web/Festival photos/Ganesh festival/DSC09522.JPG',
+          'assets/web/Festival photos/Ganesh festival/SPI03077.JPG',
         ],
       },
       durga: {
@@ -802,14 +860,14 @@
           { label: 'Type',   value: 'Cultural' },
         ],
         photos: [
-          'assets/Festival photos/durga puja/DSC03178.JPG',
-          'assets/Festival photos/durga puja/DSC03208.JPG',
-          'assets/Festival photos/durga puja/DSC03275.JPG',
-          'assets/Festival photos/durga puja/DSC03294.JPG',
-          'assets/Festival photos/durga puja/DSC03309.JPG',
-          'assets/Festival photos/durga puja/IMG_0613.JPG',
+          'assets/web/Festival photos/durga puja/DSC03178.JPG',
+          'assets/web/Festival photos/durga puja/DSC03208.JPG',
+          'assets/web/Festival photos/durga puja/DSC03275.JPG',
+          'assets/web/Festival photos/durga puja/DSC03294.JPG',
+          'assets/web/Festival photos/durga puja/DSC03309.JPG',
+          'assets/web/Festival photos/durga puja/IMG_0613.JPG',
           'assets/Festival photos/durga puja/IMG_1812.JPG',
-          'assets/Festival photos/durga puja/IMG_1814.JPG',
+          'assets/web/Festival photos/durga puja/IMG_1814.JPG',
         ],
       },
       theyyam: {
@@ -825,21 +883,21 @@
           { label: 'Camera',       value: 'Sony α7 IV · 85mm F1.4 GM' },
         ],
         photos: [
-          'assets/Festival photos/Theyyam/DSC08815.JPG',
-          'assets/Festival photos/Theyyam/DSC08843 2.JPG',
-          'assets/Festival photos/Theyyam/DSC08843.JPG',
-          'assets/Festival photos/Theyyam/DSC08876.JPG',
-          'assets/Festival photos/Theyyam/DSC08911.JPG',
-          'assets/Festival photos/Theyyam/DSC08993.JPG',
-          'assets/Festival photos/Theyyam/DSC09207.JPG',
-          'assets/Festival photos/Theyyam/DSC09335.JPG',
-          'assets/Festival photos/Theyyam/DSC09366.JPG',
-          'assets/Festival photos/Theyyam/DSC09563.JPG',
-          'assets/Festival photos/Theyyam/DSC09642.JPG',
-          'assets/Festival photos/Theyyam/DSC09694.JPG',
-          'assets/Festival photos/Theyyam/DSC09719.JPG',
+          'assets/web/Festival photos/Theyyam/DSC08815.JPG',
+          'assets/web/Festival photos/Theyyam/DSC08843 2.JPG',
+          'assets/web/Festival photos/Theyyam/DSC08843.JPG',
+          'assets/web/Festival photos/Theyyam/DSC08876.JPG',
+          'assets/web/Festival photos/Theyyam/DSC08911.JPG',
+          'assets/web/Festival photos/Theyyam/DSC08993.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09207.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09335.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09366.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09563.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09642.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09694.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09719.JPG',
           'assets/Festival photos/Theyyam/DSC09733.JPG',
-          'assets/Festival photos/Theyyam/DSC09768.JPG',
+          'assets/web/Festival photos/Theyyam/DSC09768.JPG',
         ],
       },
       widow_holi: {
@@ -853,16 +911,16 @@
           { label: 'Type',   value: 'Cultural' },
         ],
         photos: [
-          'assets/Festival photos/Widow holi/DSC_0032.jpg',
-          'assets/Festival photos/Widow holi/DSC_0065(1).jpg',
-          'assets/Festival photos/Widow holi/DSC_0069(2).jpg',
-          'assets/Festival photos/Widow holi/DSC_0072.jpg',
-          'assets/Festival photos/Widow holi/DSC_0099.jpg',
-          'assets/Festival photos/Widow holi/DSC_0178.jpg',
-          'assets/Festival photos/Widow holi/DSC_0281.jpg',
-          'assets/Festival photos/Widow holi/DSC_0282.jpg',
-          'assets/Festival photos/Widow holi/DSC_0677.jpg',
-          'assets/Festival photos/Widow holi/shared1.JPG',
+          'assets/web/Festival photos/Widow holi/DSC_0032.jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0065(1).jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0069(2).jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0072.jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0099.jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0178.jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0281.jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0282.jpg',
+          'assets/web/Festival photos/Widow holi/DSC_0677.jpg',
+          'assets/web/Festival photos/Widow holi/shared1.JPG',
         ],
       },
       mathura_holi: {
@@ -901,13 +959,13 @@
           { label: 'Photographed', value: '2023' },
         ],
         photos: [
-          'assets/Festival photos/Hornbill festival/DSC00035.JPG',
-          'assets/Festival photos/Hornbill festival/DSC00196.JPG',
-          'assets/Festival photos/Hornbill festival/DSC00587.JPG',
-          'assets/Festival photos/Hornbill festival/DSC00616.JPG',
-          'assets/Festival photos/Hornbill festival/IMG_6976.JPG',
-          'assets/Festival photos/Hornbill festival/potrait 3.JPG',
-          'assets/Festival photos/Hornbill festival/potrait 7.JPG',
+          'assets/web/Festival photos/Hornbill festival/DSC00035.JPG',
+          'assets/web/Festival photos/Hornbill festival/DSC00196.JPG',
+          'assets/web/Festival photos/Hornbill festival/DSC00587.JPG',
+          'assets/web/Festival photos/Hornbill festival/DSC00616.JPG',
+          'assets/web/Festival photos/Hornbill festival/IMG_6976.JPG',
+          'assets/web/Festival photos/Hornbill festival/potrait 3.JPG',
+          'assets/web/Festival photos/Hornbill festival/potrait 7.JPG',
         ],
       },
       thrissur: {
@@ -921,16 +979,16 @@
           { label: 'Type',   value: 'Ritual · Cultural' },
         ],
         photos: [
-          'assets/Festival photos/Thrissur pooram/DSC00164.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00165.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00182.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00199.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00257.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00258.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00264.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00273.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00801.JPG',
-          'assets/Festival photos/Thrissur pooram/DSC00806 2.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00164.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00165.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00182.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00199.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00257.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00258.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00264.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00273.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00801.JPG',
+          'assets/web/Festival photos/Thrissur pooram/DSC00806 2.JPG',
         ],
       },
       dahi_handi: {
@@ -944,9 +1002,9 @@
           { label: 'Type',   value: 'Cultural' },
         ],
         photos: [
-          'assets/Festival photos/Dahi handi/DSC01223.JPG',
-          'assets/Festival photos/Dahi handi/DSC01244.JPG',
-          'assets/Festival photos/Dahi handi/DSC01256.JPG',
+          'assets/web/Festival photos/Dahi handi/DSC01223.JPG',
+          'assets/web/Festival photos/Dahi handi/DSC01244.JPG',
+          'assets/web/Festival photos/Dahi handi/DSC01256.JPG',
         ],
       },
       dev_deepavali: {
@@ -972,26 +1030,26 @@
           { label: 'Type',   value: 'Ritual' },
         ],
         photos: [
-          'assets/Festival photos/Masaan holi/DSC00349.JPG',
-          'assets/Festival photos/Masaan holi/DSC00362.JPG',
-          'assets/Festival photos/Masaan holi/DSC00370.JPG',
-          'assets/Festival photos/Masaan holi/DSC00427.JPG',
-          'assets/Festival photos/Masaan holi/DSC00434.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00349.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00362.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00370.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00427.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00434.JPG',
           'assets/Festival photos/Masaan holi/DSC00442.JPG',
-          'assets/Festival photos/Masaan holi/DSC00446.JPG',
-          'assets/Festival photos/Masaan holi/DSC00472.JPG',
-          'assets/Festival photos/Masaan holi/DSC00486.JPG',
-          'assets/Festival photos/Masaan holi/DSC00512.JPG',
-          'assets/Festival photos/Masaan holi/DSC00515.JPG',
-          'assets/Festival photos/Masaan holi/DSC00533.JPG',
-          'assets/Festival photos/Masaan holi/IMG_1445_jpg.jpg',
-          'assets/Festival photos/Masaan holi/IMG_2723.PNG',
-          'assets/Festival photos/Masaan holi/IMG_5741.JPG',
-          'assets/Festival photos/Masaan holi/IMG_5752.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00446.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00472.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00486.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00512.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00515.JPG',
+          'assets/web/Festival photos/Masaan holi/DSC00533.JPG',
+          'assets/web/Festival photos/Masaan holi/IMG_1445_jpg.jpg',
+          'assets/web/Festival photos/Masaan holi/IMG_2723.PNG',
+          'assets/web/Festival photos/Masaan holi/IMG_5741.JPG',
+          'assets/web/Festival photos/Masaan holi/IMG_5752.JPG',
           'assets/Festival photos/Masaan holi/0BC524FB-5D7F-4A3E-8C6A-5068E0323119.jpg',
           'assets/Festival photos/Masaan holi/DF5D454F-59F4-4B14-91EB-FA207393EC61.jpg',
-          'assets/Festival photos/Masaan holi/dji_fly_20240322_124154_0024_1711086235767_photo.JPG',
-          'assets/Festival photos/Masaan holi/dji_fly_20240322_124440_0031_1711086161302_photo.JPG',
+          'assets/web/Festival photos/Masaan holi/dji_fly_20240322_124154_0024_1711086235767_photo.JPG',
+          'assets/web/Festival photos/Masaan holi/dji_fly_20240322_124440_0031_1711086161302_photo.JPG',
         ],
       },
       bhootakola: {
@@ -1005,20 +1063,20 @@
           { label: 'Type',   value: 'Ritual' },
         ],
         photos: [
-          'assets/Festival photos/bhootakola/DSC_0074.jpg',
-          'assets/Festival photos/bhootakola/DSC_0091.jpg',
-          'assets/Festival photos/bhootakola/DSC_0241.jpg',
-          'assets/Festival photos/bhootakola/DSC_0285.jpg',
-          'assets/Festival photos/bhootakola/DSC_0316.jpg',
-          'assets/Festival photos/bhootakola/face expression.jpg',
+          'assets/web/Festival photos/bhootakola/DSC_0074.jpg',
+          'assets/web/Festival photos/bhootakola/DSC_0091.jpg',
+          'assets/web/Festival photos/bhootakola/DSC_0241.jpg',
+          'assets/web/Festival photos/bhootakola/DSC_0285.jpg',
+          'assets/web/Festival photos/bhootakola/DSC_0316.jpg',
+          'assets/web/Festival photos/bhootakola/face expression.jpg',
           'assets/Festival photos/bhootakola/IMG_2739.JPG',
-          'assets/Festival photos/bhootakola/IMG_4486.JPG',
-          'assets/Festival photos/bhootakola/IMG_8171.JPG',
-          'assets/Festival photos/bhootakola/IMG_8172.JPG',
-          'assets/Festival photos/bhootakola/IMG_8174.JPG',
-          'assets/Festival photos/bhootakola/IMG_8177.JPG',
-          'assets/Festival photos/bhootakola/IMG_8178.JPG',
-          'assets/Festival photos/bhootakola/IMG_9650.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_4486.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_8171.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_8172.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_8174.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_8177.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_8178.JPG',
+          'assets/web/Festival photos/bhootakola/IMG_9650.JPG',
         ],
       },
       headhunter: {
@@ -1032,11 +1090,11 @@
           { label: 'Type',   value: 'Tribal · Documentary' },
         ],
         photos: [
-          'assets/Festival photos/last tattooted headhunters/IMG_2720.PNG',
-          'assets/Festival photos/last tattooted headhunters/IMG_2721.PNG',
-          'assets/Festival photos/last tattooted headhunters/IMG_6987.JPG',
-          'assets/Festival photos/last tattooted headhunters/IMG_6988.JPG',
-          'assets/Festival photos/last tattooted headhunters/IMG_6998.JPG',
+          'assets/web/Festival photos/last tattooted headhunters/IMG_2720.PNG',
+          'assets/web/Festival photos/last tattooted headhunters/IMG_2721.PNG',
+          'assets/web/Festival photos/last tattooted headhunters/IMG_6987.JPG',
+          'assets/web/Festival photos/last tattooted headhunters/IMG_6988.JPG',
+          'assets/web/Festival photos/last tattooted headhunters/IMG_6998.JPG',
         ],
       },
       losar: {
@@ -1050,17 +1108,17 @@
           { label: 'Type',   value: 'Cultural · Buddhist' },
         ],
         photos: [
-          'assets/Festival photos/Losar festival/DSC_0019.jpg',
-          'assets/Festival photos/Losar festival/DSC00885.JPG',
-          'assets/Festival photos/Losar festival/DSC00944.JPG',
-          'assets/Festival photos/Losar festival/DSC00983.JPG',
-          'assets/Festival photos/Losar festival/IMG_2099.jpg',
-          'assets/Festival photos/Losar festival/IMG_2652.JPG',
-          'assets/Festival photos/Losar festival/IMG_4144.JPG',
-          'assets/Festival photos/Losar festival/IMG_4427.JPG',
-          'assets/Festival photos/Losar festival/IMG_8242.JPG',
-          'assets/Festival photos/Losar festival/IMG_9512.JPG',
-          'assets/Festival photos/Losar festival/SPI08040.jpg',
+          'assets/web/Festival photos/Losar festival/DSC_0019.jpg',
+          'assets/web/Festival photos/Losar festival/DSC00885.JPG',
+          'assets/web/Festival photos/Losar festival/DSC00944.JPG',
+          'assets/web/Festival photos/Losar festival/DSC00983.JPG',
+          'assets/web/Festival photos/Losar festival/IMG_2099.jpg',
+          'assets/web/Festival photos/Losar festival/IMG_2652.JPG',
+          'assets/web/Festival photos/Losar festival/IMG_4144.JPG',
+          'assets/web/Festival photos/Losar festival/IMG_4427.JPG',
+          'assets/web/Festival photos/Losar festival/IMG_8242.JPG',
+          'assets/web/Festival photos/Losar festival/IMG_9512.JPG',
+          'assets/web/Festival photos/Losar festival/SPI08040.jpg',
         ],
       },
       dhuno_purano: {
@@ -1074,7 +1132,7 @@
           { label: 'Type',   value: 'Spiritual · Ritual' },
         ],
         photos: [
-          'assets/Festival photos/Dhuno porano/DSC03698.JPG',
+          'assets/web/Festival photos/Dhuno porano/DSC03698.JPG',
         ],
       },
       kulasai: {
@@ -1088,24 +1146,23 @@
           { label: 'Type',   value: 'Ritual · Cultural' },
         ],
         photos: [
-          'assets/Festival photos/Kulasai dasara/IMG_2717_jpg.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_2890.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_2937.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_2940.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_2941.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_2942.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_2945.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3233_jpg.jpg',
-          'assets/Festival photos/Kulasai dasara/IMG_3260.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3271.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3271(1).JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3292.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3316.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3317.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3318.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_3726.JPG',
-          'assets/Festival photos/Kulasai dasara/IMG_4489.JPG',
-          'assets/Festival photos/Kulasai dasara/pic 17.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2717_jpg.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2890.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2937.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2940.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2941.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2942.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_2945.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3233_jpg.jpg',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3260.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3271.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3292.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3316.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3317.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3318.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_3726.JPG',
+          'assets/web/Festival photos/Kulasai dasara/IMG_4489.JPG',
+          'assets/web/Festival photos/Kulasai dasara/pic 17.JPG',
         ],
       },
     };
@@ -1123,6 +1180,37 @@
 
     let activeScrollTrack = null;
     let festAutoStart     = null;
+    let storySource = null;
+    let activeFestival = null;
+    let storyFlight = null;
+    let closingFestival = false;
+    let awaitingStoryBack = false;
+    let previousOverflow = '';
+    const archive = [...document.querySelectorAll('.site-header, main, .site-footer')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const storyFilm = document.getElementById('theyyamFilm');
+
+    async function moveStoryPhoto(photo, from, to, duration) {
+      if (reducedMotion.matches || !photo?.complete || !photo.naturalWidth ||
+          !from?.width || !to?.width || !photo.animate) return;
+
+      const image = document.createElement('img');
+      image.className = 'fest-photo-in-flight';
+      image.src = photo.currentSrc || photo.src;
+      image.alt = '';
+      image.setAttribute('aria-hidden', 'true');
+      const bounds = ({left, top, width, height}) =>
+        ({left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px'});
+      Object.assign(image.style, bounds(from));
+      document.body.appendChild(image);
+      const animation = image.animate([bounds(from), bounds(to)], {
+        duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards'
+      });
+      storyFlight = animation;
+      try { await animation.finished; } catch { /* Closing can interrupt the handoff. */ }
+      image.remove();
+      if (storyFlight === animation) storyFlight = null;
+    }
 
     /* Fullscreen image viewer */
     const fsOverlay = document.getElementById('festFullscreen');
@@ -1145,9 +1233,19 @@
       if (e.target === fsOverlay) closeFullscreen();
     });
 
-    function openFestival(key) {
+    async function openFestival(key, source = null, updateHistory = true) {
       const data = FESTIVALS[key];
-      if (!data) return;
+      if (!data || activeFestival) return;
+      const isStory = key === 'theyyam';
+      const sourcePhoto = source?.querySelector('img');
+      const origin = sourcePhoto?.getBoundingClientRect();
+      storySource = source;
+      activeFestival = key;
+      if (isStory && updateHistory) history.pushState({ theyyamStory: true }, '', '#theyyam');
+      previousOverflow = document.body.style.overflow;
+      storyFilm.hidden = !isStory;
+      overlay.classList.toggle('theyyam-story', isStory);
+      overlay.classList.toggle('in-transition', isStory && !reducedMotion.matches && !!sourcePhoto?.naturalWidth);
 
       festTag.textContent     = data.tag;
       festName.textContent    = data.name;
@@ -1243,6 +1341,7 @@
           let autoTimer  = null;
 
           function startAuto() {
+            if (isStory) return;
             clearInterval(autoTimer);
             autoTimer = setInterval(function () { showPhoto(currentIdx + 1); }, 3500);
           }
@@ -1272,7 +1371,12 @@
             thumbs.forEach(function (t, i) {
               t.classList.toggle('active', i === currentIdx);
             });
-            thumbs[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            const thumb = thumbs[currentIdx];
+            filmstrip.scrollTo({
+              left: filmstrip.scrollLeft + thumb.getBoundingClientRect().left -
+                filmstrip.getBoundingClientRect().left - (filmstrip.clientWidth - thumb.offsetWidth) / 2,
+              behavior: reducedMotion.matches ? 'instant' : 'smooth'
+            });
           }
 
           thumbs.forEach(function (t, i) {
@@ -1280,6 +1384,19 @@
           });
           prevBtn.addEventListener('click', function () { showPhoto(currentIdx - 1); startAuto(); });
           nextBtn.addEventListener('click', function () { showPhoto(currentIdx + 1); startAuto(); });
+          if (isStory) {
+            let swipeStart;
+            mainDiv.addEventListener('pointerdown', e => {
+              if (e.pointerType === 'touch' && !e.target.closest('button')) swipeStart = [e.clientX, e.clientY];
+            });
+            mainDiv.addEventListener('pointercancel', () => { swipeStart = null; });
+            mainDiv.addEventListener('pointerup', e => {
+              if (!swipeStart) return;
+              const dx = e.clientX - swipeStart[0], dy = e.clientY - swipeStart[1];
+              swipeStart = null;
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showPhoto(currentIdx + (dx < 0 ? 1 : -1));
+            });
+          }
 
           /* Expand: open fullscreen, pause auto */
           expandBtn.addEventListener('click', function (e) {
@@ -1299,51 +1416,103 @@
       }
 
       overlay.setAttribute('aria-hidden', 'false');
+      overlay.inert = false;
       overlay.classList.add('open');
       overlay.scrollTop = 0;
       document.body.style.overflow = 'hidden';
+      closeBtn.focus({ preventScroll: true });
+      archive.forEach(section => { section.inert = true; });
+
+      if (overlay.classList.contains('in-transition')) {
+        await moveStoryPhoto(sourcePhoto, origin, gallery.querySelector('.fest-gallery-main').getBoundingClientRect(), 450);
+        if (!closingFestival) overlay.classList.remove('in-transition');
+      }
     }
 
-    function closeFestival() {
+    async function closeFestival() {
+      if (!activeFestival || closingFestival) return;
+      closingFestival = true;
+      storyFlight?.cancel();
       if (activeScrollTrack) { activeScrollTrack.stop(); activeScrollTrack = null; }
       festAutoStart = null;
+      const targetPhoto = storySource?.querySelector('img');
+      const sourcePhoto = overlay.querySelector('.fest-gallery-main');
+      const from = sourcePhoto?.getBoundingClientRect();
+      if (activeFestival === 'theyyam' && !reducedMotion.matches && targetPhoto?.naturalWidth &&
+          from?.bottom > 0 && from.top < window.innerHeight) {
+        overlay.classList.add('in-transition');
+        overlay.classList.remove('open');
+        await moveStoryPhoto(targetPhoto, from, targetPhoto.getBoundingClientRect(), 360);
+      }
       overlay.classList.remove('open');
+      archive.forEach(section => { section.inert = false; });
+      document.body.style.overflow = previousOverflow;
+      (storySource || document.getElementById('carouselPrev')).focus({ preventScroll: true });
+      overlay.inert = true;
       overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      overlay.classList.remove('in-transition', 'theyyam-story');
+      activeFestival = null;
+      storySource = null;
+      closingFestival = false;
+      if (location.hash === '#theyyam') syncStoryLocation();
+    }
+
+    function exitFestival() {
+      if (awaitingStoryBack || closingFestival) return;
+      if (activeFestival === 'theyyam' && history.state?.theyyamStory) {
+        awaitingStoryBack = true;
+        history.back();
+      } else {
+        if (activeFestival === 'theyyam' && location.hash === '#theyyam') {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        closeFestival();
+      }
+    }
+
+    function syncStoryLocation() {
+      awaitingStoryBack = false;
+      if (location.hash === '#theyyam') {
+        openFestival('theyyam', document.querySelector('.carousel-card[data-key="theyyam"]'), false);
+      } else if (activeFestival === 'theyyam') {
+        if (fsOverlay.classList.contains('open')) closeFullscreen();
+        closeFestival();
+      }
     }
 
     /* Close button + ESC */
-    closeBtn.addEventListener('click', closeFestival);
+    closeBtn.addEventListener('click', exitFestival);
+    window.addEventListener('popstate', syncStoryLocation);
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         if (fsOverlay.classList.contains('open')) { closeFullscreen(); return; }
-        closeFestival();
+        exitFestival();
       }
     });
 
     /* Click outside content closes */
     overlay.addEventListener('click', e => {
-      if (e.target === overlay) closeFestival();
+      if (e.target === overlay) exitFestival();
     });
 
   /* ── 3D Festival Carousel Engine ── */
   (function () {
     const CARDS = [
-      { key: 'theyyam',      name: 'Theyyam',           loc: 'Kannur, Kerala',          tag: 'Ritual',    src: 'assets/Festival photos/Theyyam/DSC08815.JPG' },
+      { key: 'theyyam',      name: 'Theyyam',           loc: 'Kannur, Kerala',          tag: 'Ritual',    src: 'assets/web/Festival photos/Theyyam/DSC08815.JPG' },
       { key: 'masan_holi',   name: 'Masan Holi',         loc: 'Varanasi, UP',            tag: 'Ritual',    src: 'assets/Festival photos/Masaan holi/0BC524FB-5D7F-4A3E-8C6A-5068E0323119.jpg' },
-      { key: 'kulasai',      name: 'Kulasai Dasara',     loc: 'Kulasai, Tamil Nadu',     tag: 'Ritual',    src: 'assets/Festival photos/Kulasai dasara/IMG_2717_jpg.JPG' },
-      { key: 'wari',         name: 'Wari Festival',      loc: 'Pandharpur, Maharashtra', tag: 'Cultural',  src: 'assets/Festival photos/wari festival/DSC04355.JPG' },
-      { key: 'bhootakola',   name: 'Bhootakola',         loc: 'Tulunadu, Karnataka',     tag: 'Ritual',    src: 'assets/Festival photos/bhootakola/DSC_0074.jpg' },
-      { key: 'losar',        name: 'Losar Festival',     loc: 'Spiti Valley, Himachal',  tag: 'Cultural',  src: 'assets/Festival photos/Losar festival/DSC_0019.jpg' },
-      { key: 'thrissur',     name: 'Thrissur Pooram',    loc: 'Thrissur, Kerala',        tag: 'Ritual',    src: 'assets/Festival photos/Thrissur pooram/DSC00164.JPG' },
-      { key: 'hornbill',     name: 'Hornbill Festival',  loc: 'Kisama, Nagaland',        tag: 'Tribal',    src: 'assets/Festival photos/Hornbill festival/DSC00035.JPG' },
-      { key: 'durga',        name: 'Durga Puja',         loc: 'Kolkata, West Bengal',    tag: 'Cultural',  src: 'assets/Festival photos/durga puja/DSC03178.JPG' },
-      { key: 'widow_holi',   name: 'Widow Holi',         loc: 'Vrindavan, UP',           tag: 'Cultural',  src: 'assets/Festival photos/Widow holi/DSC_0032.jpg' },
-      { key: 'ganesh',       name: 'Ganesh Festival',    loc: 'Mumbai, Maharashtra',     tag: 'Cultural',  src: 'assets/Festival photos/Ganesh festival/DSC_0439.JPG' },
-      { key: 'dahi_handi',   name: 'Dahi Handi',         loc: 'Mumbai, Maharashtra',     tag: 'Cultural',  src: 'assets/Festival photos/Dahi handi/DSC01223.JPG' },
-      { key: 'faguli',       name: 'Faguli Festival',    loc: 'Chamoli, Uttarakhand',    tag: 'Ritual',    src: 'assets/Festival photos/faguli festival/DSC04985.JPG' },
-      { key: 'headhunter',   name: 'Last Headhunter',    loc: 'Arunachal Pradesh',       tag: 'Tribal',    src: 'assets/Festival photos/last tattooted headhunters/IMG_2720.PNG' },
-      { key: 'dhuno_purano', name: 'Dhuno Porano',       loc: 'West Bengal, India',      tag: 'Spiritual', src: 'assets/Festival photos/Dhuno porano/DSC03698.JPG' },
+      { key: 'kulasai',      name: 'Kulasai Dasara',     loc: 'Kulasai, Tamil Nadu',     tag: 'Ritual',    src: 'assets/web/Festival photos/Kulasai dasara/IMG_2717_jpg.JPG' },
+      { key: 'wari',         name: 'Wari Festival',      loc: 'Pandharpur, Maharashtra', tag: 'Cultural',  src: 'assets/web/Festival photos/wari festival/DSC04355.JPG' },
+      { key: 'bhootakola',   name: 'Bhootakola',         loc: 'Tulunadu, Karnataka',     tag: 'Ritual',    src: 'assets/web/Festival photos/bhootakola/DSC_0074.jpg' },
+      { key: 'losar',        name: 'Losar Festival',     loc: 'Spiti Valley, Himachal',  tag: 'Cultural',  src: 'assets/web/Festival photos/Losar festival/DSC_0019.jpg' },
+      { key: 'thrissur',     name: 'Thrissur Pooram',    loc: 'Thrissur, Kerala',        tag: 'Ritual',    src: 'assets/web/Festival photos/Thrissur pooram/DSC00164.JPG' },
+      { key: 'hornbill',     name: 'Hornbill Festival',  loc: 'Kisama, Nagaland',        tag: 'Tribal',    src: 'assets/web/Festival photos/Hornbill festival/DSC00035.JPG' },
+      { key: 'durga',        name: 'Durga Puja',         loc: 'Kolkata, West Bengal',    tag: 'Cultural',  src: 'assets/web/Festival photos/durga puja/DSC03178.JPG' },
+      { key: 'widow_holi',   name: 'Widow Holi',         loc: 'Vrindavan, UP',           tag: 'Cultural',  src: 'assets/web/Festival photos/Widow holi/DSC_0032.jpg' },
+      { key: 'ganesh',       name: 'Ganesh Festival',    loc: 'Mumbai, Maharashtra',     tag: 'Cultural',  src: 'assets/web/Festival photos/Ganesh festival/DSC_0439.JPG' },
+      { key: 'dahi_handi',   name: 'Dahi Handi',         loc: 'Mumbai, Maharashtra',     tag: 'Cultural',  src: 'assets/web/Festival photos/Dahi handi/DSC01223.JPG' },
+      { key: 'faguli',       name: 'Faguli Festival',    loc: 'Chamoli, Uttarakhand',    tag: 'Ritual',    src: 'assets/web/Festival photos/faguli festival/DSC04985.JPG' },
+      { key: 'headhunter',   name: 'Last Headhunter',    loc: 'Arunachal Pradesh',       tag: 'Tribal',    src: 'assets/web/Festival photos/last tattooted headhunters/IMG_2720.PNG' },
+      { key: 'dhuno_purano', name: 'Dhuno Porano',       loc: 'West Bengal, India',      tag: 'Spiritual', src: 'assets/web/Festival photos/Dhuno porano/DSC03698.JPG' },
     ];
 
     const scene = document.getElementById('carouselScene');
@@ -1367,17 +1536,18 @@
     /* Build cards */
     CARDS.forEach(function (d, i) {
       const ang  = ANGLE * i;
-      const card = document.createElement('div');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = 'carousel-card';
       card.dataset.key = d.key;
       card.style.transform = `rotateY(${ang}deg) translateZ(${RADIUS}px)`;
       card.innerHTML =
-        `<img src="${d.src}" alt="${d.name}" loading="lazy">` +
-        `<div class="carousel-card-overlay">` +
+        `<img src="${d.src}" alt="" loading="lazy">` +
+        `<span class="carousel-card-overlay">` +
           `<span class="carousel-card-tag">${d.tag}</span>` +
           `<span class="carousel-card-name">${d.name}</span>` +
           `<span class="carousel-card-loc">${d.loc}</span>` +
-        `</div>`;
+        `</span>`;
       /* Hover: push card forward in 3D + pause spin after 700ms */
       const baseTransform  = `rotateY(${ang}deg) translateZ(${RADIUS}px)`;
       const frontTransform = `rotateY(${ang}deg) translateZ(${RADIUS + 50}px)`;
@@ -1400,9 +1570,11 @@
     applyRot(0);
 
     (function rafLoop() {
-      if (!dragging && !hovered) target += AUTO;
-      rot += (target - rot) * 0.055;
-      applyRot(rot);
+      if (!activeFestival) {
+        if (!dragging && !hovered && !reducedMotion.matches && !wrap.contains(document.activeElement)) target += AUTO;
+        rot += (target - rot) * 0.055;
+        applyRot(rot);
+      }
       requestAnimationFrame(rafLoop);
     })();
 
@@ -1431,7 +1603,7 @@
     wrap.addEventListener('click', function (e) {
       if (dragged) return;
       const c = e.target.closest('.carousel-card');
-      if (c && c.dataset.key) openFestival(c.dataset.key);
+      if (c && c.dataset.key) openFestival(c.dataset.key, c);
     });
 
     /* Prev / Next buttons */
@@ -1441,6 +1613,7 @@
     if (nextBtn) nextBtn.addEventListener('click', () => { target += ANGLE; });
 
   })();
+    if (location.hash === '#theyyam') openFestival('theyyam', null, false);
   </script>
 </body>
 </html>
