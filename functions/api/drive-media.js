@@ -83,22 +83,48 @@ export function categorizeFiles(files, kind) {
   return media;
 }
 
+const snapshotKey = 'catalogue-v1';
+const refreshSeconds = 300;
+
 export async function onRequestGet({ env, request, waitUntil }) {
-  if (!env.DRIVE_READER_CREDENTIALS) return new Response(null, { status: 503 });
   const cacheKey = new Request(new URL('/api/drive-media', request.url));
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
+
+  const store = env.DRIVE_MEDIA_SNAPSHOT;
+  const snapshot = await store?.get(snapshotKey, 'json').catch(() => null);
+  const age = snapshot ? Math.floor((Date.now() - snapshot.savedAt) / 1000) : refreshSeconds;
+  const remaining = refreshSeconds - age;
+  if (snapshot && remaining > 0) {
+    const response = Response.json(snapshot.catalogue, {
+      headers: { 'Cache-Control': 'public, max-age=' + remaining, 'X-Drive-Catalogue': 'snapshot' }
+    });
+    waitUntil(cache.put(cacheKey, response.clone()));
+    return response;
+  }
+
   try {
+    if (!env.DRIVE_READER_CREDENTIALS) throw new Error('Missing Drive credentials');
     const token = await accessToken(JSON.parse(env.DRIVE_READER_CREDENTIALS));
     const [images, videos] = await Promise.all([listFolder(token, 'image'), listFolder(token, 'video')]);
-    const response = Response.json({
-      images: categorizeFiles(images, 'image'),
-      videos: categorizeFiles(videos, 'video')
-    }, { headers: { 'Cache-Control': 'public, max-age=300' } });
+    const catalogue = { images: categorizeFiles(images, 'image'), videos: categorizeFiles(videos, 'video') };
+    if (store) {
+      waitUntil(store.put(snapshotKey, JSON.stringify({ savedAt: Date.now(), catalogue })).catch(() => {
+        console.warn('Unable to persist Drive catalogue');
+      }));
+    }
+    const response = Response.json(catalogue, {
+      headers: { 'Cache-Control': 'public, max-age=' + refreshSeconds, 'X-Drive-Catalogue': 'live' }
+    });
     waitUntil(cache.put(cacheKey, response.clone()));
     return response;
   } catch {
-    return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    if (!snapshot) return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    const response = Response.json(snapshot.catalogue, {
+      headers: { 'Cache-Control': 'public, max-age=60', 'X-Drive-Catalogue': 'stale' }
+    });
+    waitUntil(cache.put(cacheKey, response.clone()));
+    return response;
   }
 }

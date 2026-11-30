@@ -65,5 +65,10 @@ Upload into the existing Drive folders and use a category prefix, such as
 `Wari – procession.jpg`, `Street – market.jpg`, or `Corporate – highlights.mp4`.
 The feed includes only publicly viewable files with a recognized prefix. It
 keeps the built-in catalogue and excludes files already represented there.
-Cloudflare caches successful listings for five minutes. The plain Python
-preview server serves the built-in catalogue without running the Pages Function.
+Cloudflare caches successful listings for five minutes. Bind a Workers KV
+namespace as `DRIVE_MEDIA_SNAPSHOT` in production to preserve the most recent
+successful catalogue without expiration. If Drive authorization or listing fails,
+the feed serves that snapshot and tries Drive again after the short cache window.
+The snapshot contains catalogue metadata and Drive IDs. Media files still load
+from Drive and need to remain publicly viewable. The plain Python preview server
+serves the built-in catalogue without running the Pages Function.
