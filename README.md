@@ -47,3 +47,23 @@ swarnali-website/
 - Cormorant Garamond (300, 400, 500, 600, italic 400)
 - Inter (300, 400, 500, 600)
 - JetBrains Mono (400, 500)
+
+## Automatic Drive catalogue
+
+Cloudflare Pages serves `/api/drive-media` through the Pages Function in
+`functions/api/drive-media.js`. Images and Films keep their built-in media and
+add recognized new uploads when this endpoint succeeds.
+
+To activate the feed, enable the Google Drive API and authorize offline access
+with the `https://www.googleapis.com/auth/drive.metadata.readonly` scope.
+Use a Google account that can inspect sharing permissions for the source files.
+Store the OAuth client ID, client secret, and refresh token as the encrypted
+Cloudflare Pages secret `DRIVE_READER_CREDENTIALS`. Its JSON keys are
+`client_id`, `client_secret`, and `refresh_token`. Redeploy after setting it.
+
+Upload into the existing Drive folders and use a category prefix, such as
+`Wari – procession.jpg`, `Street – market.jpg`, or `Corporate – highlights.mp4`.
+The feed includes only publicly viewable files with a recognized prefix. It
+keeps the built-in catalogue and excludes files already represented there.
+Cloudflare caches successful listings for five minutes. The plain Python
+preview server serves the built-in catalogue without running the Pages Function.

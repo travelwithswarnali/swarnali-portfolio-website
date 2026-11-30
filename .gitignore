@@ -14,3 +14,10 @@ assets/Festival photos/LeapYear_Moombai finalV.mp4
 assets/Festival photos/IMG_9413.mp4
 assets/IMG_2337.MP4
 assets/Front page - intro film.MOV
+
+# Local-only photo assignment queue
+/.local-photo-assignments.json
+
+# Local Cloudflare secrets
+/.dev.vars
+/.dev.vars.*

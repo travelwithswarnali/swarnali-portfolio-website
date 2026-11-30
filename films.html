@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lexend+Deca:wght@400..700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 
@@ -274,10 +274,15 @@
       .approach { grid-template-columns: 1fr; gap: 48px; padding: 60px 24px; }
     }
 
+    .films-page .site-header {
+      z-index: 1100;
+      animation: none;
+    }
+
     /* ── Video overlay ── */
     .film-overlay {
       position: fixed;
-      inset: 0;
+      inset: 74px 0 0;
       z-index: 1000;
       background: rgba(0,0,0,0.97);
       display: flex;
@@ -302,7 +307,7 @@
     .film-overlay-inner video {
       display: block;
       width: 100%;
-      max-height: 78vh;
+      max-height: calc(100dvh - 166px);
       aspect-ratio: 16 / 9;
       object-fit: contain;
       background: #000;
@@ -331,26 +336,22 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       height: auto;
-      max-height: 78vh;
+      max-height: calc(100dvh - 166px);
       border: none;
       background: #000;
     }
   </style>
 </head>
-<body>
+<body class="films-page">
 
   <div id="cursorCircle" class="cursor-circle"></div>
-
-  <div id="pageLoader" class="page-loader">
-    <span>Loading reel...</span>
-  </div>
 
   <div class="viewfinder" id="viewfinder">
     <div class="vf-corner tl"></div>
     <div class="vf-corner tr"></div>
     <div class="vf-corner bl"></div>
     <div class="vf-corner br"></div>
-    <div class="vf-rec"><span class="rec-dot"></span> REC <span class="vf-timecode">00:00:01:14</span></div>
+    <div class="vf-rec"><span class="rec-dot" aria-hidden="true"></span> Roll No. 24 <span class="vf-timecode">00:00:01:14</span></div>
     <div class="vf-top-right"><span>XAVC S 4K</span><span>24p</span><span>120Mbps</span></div>
     <div class="vf-center"></div>
     <div class="vf-af">AF-C</div>
@@ -366,13 +367,13 @@
 
   <header class="site-header">
     <a href="index.html" class="logo logo-rec">
-      <span class="rec-dot"></span> REC
+      <span class="rec-dot" aria-hidden="true"></span> Roll No. 24
     </a>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul class="nav-links">
-        <li><a href="index.html">Index</a></li>
-        <li><a href="films.html" class="active">Films</a></li>
-        <li><a href="festivals.html">Festivals</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="films.html" class="active" aria-current="page">Films</a></li>
+        <li><a href="festivals.html">Images</a></li>
         <li><a href="journey.html">Journey</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -398,12 +399,27 @@
       </div>
     </section>
 
-    <div class="films-grid-wrap">
-      <div class="films-grid">
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Video-81.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-01.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-81.mp4" muted loop playsinline preload="metadata"></video>
+    <div class="films-grid-wrap editorial-shelves">
+      <div class="drive-sync" hidden>
+        <p role="status" tabindex="-1"></p>
+        <button type="button" hidden>Try again</button>
+      </div>
+      <nav class="film-category-nav" aria-label="Film categories">
+        <div class="film-category-links">
+          <a href="#documentary-travel">Documentary &amp; Travel</a>
+          <a href="#underwater-films">Underwater</a>
+          <a href="#commercial">Commercial</a>
+          <a href="#corporate">Corporate</a>
+          <a href="#live-performances">Live &amp; Events</a>
+          <a href="#additional-footage">More Footage</a>
+        </div>
+      </nav>
+      <section class="film-shelf" aria-labelledby="documentary-travel">
+        <h2 id="documentary-travel">Documentary & travel</h2>
+        <div class="film-shelf-track" tabindex="0" aria-label="Documentary & travel films">
+        <div class="film-card film-card--playable" data-video="assets/film/Video-81.mp4">
+          <img class="film-poster" src="assets/film/thumbs/faguli-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">01</span>
@@ -418,10 +434,9 @@
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-        <div class="film-card film-card--playable reveal-card" id="dance-of-god" data-video="assets/film/Video-656.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-02.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-656.mp4" muted loop playsinline preload="metadata"></video>
+        <div class="film-card film-card--playable" id="dance-of-god" data-video="assets/film/Video-656.mp4">
+          <img class="film-poster" src="assets/film/thumbs/theyyam-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">02</span>
@@ -436,64 +451,9 @@
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Video-423.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-03.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-423.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">03</span>
-              <span class="film-format-tag">Short Film</span>
-            </div>
-            <div class="film-card-info">
-              <h3>Underwater Life</h3>
-              <span class="film-sub">Havelock Island, Andaman · 2026</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Video-199.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-04.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Video-199.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">04</span>
-              <span class="film-format-tag">Campaign Film</span>
-            </div>
-            <div class="film-card-info">
-              <h3>An Aesthetic Film</h3>
-              <span class="film-sub">Trending Edit Style</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Paytm insider concert - Ibuiltthesky.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-05.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Paytm insider concert - Ibuiltthesky.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">05</span>
-              <span class="film-format-tag">Concert Film</span>
-            </div>
-            <div class="film-card-info">
-              <h3>International Concert Performance</h3>
-              <span class="film-sub">Paytm Insider Presents Ibuiltthesky</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Unmapped - vietnam movie.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-06.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Unmapped - vietnam movie.mp4" muted loop playsinline preload="metadata"></video>
+        <div class="film-card film-card--playable" data-video="assets/film/Unmapped - vietnam movie.mp4">
+          <img class="film-poster" src="assets/film/thumbs/somewhere-in-vietnam-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">06</span>
@@ -508,82 +468,9 @@
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Indain ocean.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-07.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Indain ocean.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">07</span>
-              <span class="film-format-tag">Concert Film</span>
-            </div>
-            <div class="film-card-info">
-              <h3>Indian Ocean Performance</h3>
-              <span class="film-sub">Delhi, India</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Shankar mahadevan.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-08.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Shankar mahadevan.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">08</span>
-              <span class="film-format-tag">Concert Film</span>
-            </div>
-            <div class="film-card-info">
-              <h3>Shankar Mahadevan Performance</h3>
-              <span class="film-sub">Mumbai, India</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Biswa kalyan.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-09.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Biswa kalyan.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">09</span>
-              <span class="film-format-tag">Comedy Special</span>
-            </div>
-            <div class="film-card-info">
-              <h3>Biswa Kalyan Rath</h3>
-              <span class="film-sub">Comedy Show, Bangalore</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/when chai met toast.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-10.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/when chai met toast.mp4" muted loop playsinline preload="metadata"></video>
-          <div class="film-card-overlay">
-            <div class="film-card-top">
-              <span class="film-num">10</span>
-              <span class="film-format-tag">Concert Film</span>
-            </div>
-            <div class="film-card-info">
-              <h3>When Chai Met Toast</h3>
-              <span class="film-sub">Concert, Mumbai</span>
-            </div>
-          </div>
-          <div class="film-play-btn">
-            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
-          </div>
-        </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Kalari[ayattu.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-11.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Kalari[ayattu.mp4" muted loop playsinline preload="metadata"></video>
+        <div class="film-card film-card--playable" id="kalaripayattu" data-video="assets/film/Kalari[ayattu.mp4">
+          <img class="film-poster" src="assets/film/thumbs/kalaripayattu-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
               <span class="film-num">11</span>
@@ -598,9 +485,155 @@
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="https://drive.google.com/file/d/1OpdMqYRNvGBbWNqIrH_75xdXZZYMAtHo/preview" data-type="iframe">
-          <img class="film-poster" src="assets/film/thumbs/film-12.jpg" alt="" loading="lazy">
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1CaEYDhA7Ea0I3BACMt_v-qkgLTejVZ9L/preview">
+            <img class="film-poster" src="assets/film/thumbs/hornbill-cover.jpg" alt="" loading="lazy" style="object-position: center 36%">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Festival film</span></div>
+              <div class="film-card-info"><h3>Hornbill Festival</h3><span class="film-sub">Hornbill Festival, Nagaland</span></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/14wRdEvVmKC2xmiCqOVoH78sx4gHDuBj2/preview">
+            <img class="film-poster" src="assets/film/thumbs/protest-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Documentary</span></div>
+              <div class="film-card-info"><h3>Protest</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1ZUMoAzSrRwjny042REXbvkQaD98X7gLx/preview">
+            <img class="film-poster" src="assets/film/thumbs/travel-edit-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Travel Film</span></div>
+              <div class="film-card-info"><h3>Travel Edit</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+        </div>
+      </section>
+      <section class="film-shelf" aria-labelledby="underwater-films">
+        <h2 id="underwater-films">Underwater</h2>
+        <div class="film-shelf-track" tabindex="0" aria-label="Underwater films">
+        <div class="film-card film-card--playable" id="underwater-life" data-video="assets/film/Video-423.mp4">
+          <img class="film-poster" src="assets/film/thumbs/underwater-life-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">03</span>
+              <span class="film-format-tag">Short Film</span>
+            </div>
+            <div class="film-card-info">
+              <h3>Underwater Life</h3>
+              <span class="film-sub">Havelock Island, Andaman · 2026</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1pDSKDUARUFQqRyXgdSEe-x_Zhb0Ijqb3/preview">
+            <img class="film-poster" src="assets/film/thumbs/underwater-01-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Underwater</span></div>
+              <div class="film-card-info"><h3>Underwater Film 01</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1l1FRiFRTgsV48Xc-8abZr4HdHYi4ww2z/preview">
+            <img class="film-poster" src="assets/film/thumbs/underwater-02-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Underwater</span></div>
+              <div class="film-card-info"><h3>Underwater Film 02</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1qEmXvP_dYo8s11yCmpLndNELnWLGZQD2/preview">
+            <img class="film-poster" src="assets/film/thumbs/underwater-03-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Underwater</span></div>
+              <div class="film-card-info"><h3>Underwater Film 03</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+        </div>
+      </section>
+      <section class="film-shelf" aria-labelledby="commercial">
+        <h2 id="commercial">Commercial</h2>
+        <div class="film-shelf-track" tabindex="0" aria-label="Commercial films">
+        <div class="film-card film-card--playable" id="aesthetic-film" data-video="assets/film/Video-199.mp4">
+          <img class="film-poster" src="assets/film/thumbs/aesthetic-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">04</span>
+              <span class="film-format-tag">Campaign Film</span>
+            </div>
+            <div class="film-card-info">
+              <h3>An Aesthetic Film</h3>
+              <span class="film-sub">Trending Edit Style</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+        <div class="film-card film-card--playable" data-video="assets/film/Product led offline activity.mp4">
+          <img class="film-poster" src="assets/film/thumbs/offline-activation-cover.jpg" alt="" loading="lazy" style="object-position: center 44%">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">13</span>
+              <span class="film-format-tag">Brand Film</span>
+            </div>
+            <div class="film-card-info">
+              <h3>Product-Led Offline Activation</h3>
+              <span class="film-sub">Indiranagar, Bangalore, India</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+        <div class="film-card film-card--playable" data-video="assets/film/Product led - Visa shoot.mp4">
+          <img class="film-poster" src="assets/film/thumbs/visa-shoot-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">14</span>
+              <span class="film-format-tag">Brand Film</span>
+            </div>
+            <div class="film-card-info">
+              <h3>Product-Led Visa Shoot</h3>
+              <span class="film-sub">Stop Motion Shoot</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1b2ZSnAfVfKwJoJPbFjzyF2C9WiGkjUl7/preview">
+            <img class="film-poster" src="assets/film/thumbs/leap-year-mumbai-cover.jpg" alt="" loading="lazy" style="object-position: center 38%">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Campaign film</span></div>
+              <div class="film-card-info"><h3>Leap Year, Mumbai</h3><span class="film-sub">Scapia</span></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1awCVo1HHoAzv4ruCcVMdrS0stNqeGTr4/preview">
+            <img class="film-poster" src="assets/film/thumbs/commercial-cover.jpg" alt="" loading="lazy" decoding="async" style="object-position: center 35%">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Commercial</span></div>
+              <div class="film-card-info"><h3>Commercial Film</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+        </div>
+      </section>
+      <section class="film-shelf" aria-labelledby="corporate">
+        <h2 id="corporate">Corporate</h2>
+        <div class="film-shelf-track" tabindex="0" aria-label="Corporate films">
+        <div class="film-card film-card--playable" data-video="https://drive.google.com/file/d/1OpdMqYRNvGBbWNqIrH_75xdXZZYMAtHo/preview" data-type="iframe">
+          <img class="film-poster" src="assets/film/thumbs/altius-hospital-cover.jpg" alt="" loading="lazy" style="object-position: center 42%">
           <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
@@ -616,44 +649,159 @@
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Product led offline activity.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-13.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Product led offline activity.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/184snMYT4ZOBKbiShfY8Yu-hRUx04yWsG/preview">
+            <img class="film-poster" src="assets/film/thumbs/corporate-01-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Corporate</span></div>
+              <div class="film-card-info"><h3>Corporate Film 01</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1hXc5EQUuXoUswC1QfiXnF8hsiGQZxLED/preview">
+            <img class="film-poster" src="assets/film/thumbs/corporate-02-cover.jpg" alt="" loading="lazy" decoding="async" style="object-position: center 40%">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Corporate</span></div>
+              <div class="film-card-info"><h3>Corporate Film 02</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1vHmMsboc5v19rWQvdSe91CUD6vhbhR4n/preview">
+            <img class="film-poster" src="assets/film/thumbs/corporate-03-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Corporate</span></div>
+              <div class="film-card-info"><h3>Corporate Film 03</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/16iqNcX7wNUXPndJLYbHpCAvolNDj5TZM/preview">
+            <img class="film-poster" src="assets/film/thumbs/corporate-shoot-cover.jpg" alt="" loading="lazy" decoding="async">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Corporate</span></div>
+              <div class="film-card-info"><h3>Corporate Shoot</h3></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+        </div>
+      </section>
+      <section class="film-shelf" aria-labelledby="live-performances">
+        <h2 id="live-performances">Live performances</h2>
+        <div class="film-shelf-track" tabindex="0" aria-label="Live performances films">
+        <div class="film-card film-card--playable" data-video="assets/film/Paytm insider concert - Ibuiltthesky.mp4">
+          <img class="film-poster" src="assets/film/thumbs/international-concert-cover.jpg" alt="" loading="lazy" style="object-position: center 40%">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
-              <span class="film-num">13</span>
-              <span class="film-format-tag">Brand Film</span>
+              <span class="film-num">05</span>
+              <span class="film-format-tag">Concert Film</span>
             </div>
             <div class="film-card-info">
-              <h3>Product-Led Offline Activation</h3>
-              <span class="film-sub">Indiranagar, Bangalore, India</span>
+              <h3>International Concert Performance</h3>
+              <span class="film-sub">Paytm Insider Presents Ibuiltthesky</span>
             </div>
           </div>
           <div class="film-play-btn">
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-        <div class="film-card film-card--playable reveal-card" data-video="assets/film/Product led - Visa shoot.mp4">
-          <img class="film-poster" src="assets/film/thumbs/film-14.jpg" alt="" loading="lazy">
-          <video class="film-preview" src="assets/film/Product led - Visa shoot.mp4" muted loop playsinline preload="metadata"></video>
+        <div class="film-card film-card--playable" id="indian-ocean" data-video="assets/film/Indain ocean.mp4">
+          <img class="film-poster" src="assets/film/thumbs/indian-ocean-cover.jpg" alt="" loading="lazy" style="object-position: center 39%">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
           <div class="film-card-overlay">
             <div class="film-card-top">
-              <span class="film-num">14</span>
-              <span class="film-format-tag">Brand Film</span>
+              <span class="film-num">07</span>
+              <span class="film-format-tag">Concert Film</span>
             </div>
             <div class="film-card-info">
-              <h3>Product-Led Visa Shoot</h3>
-              <span class="film-sub">Stop Motion Shoot</span>
+              <h3>Indian Ocean Performance</h3>
+              <span class="film-sub">Delhi, India</span>
             </div>
           </div>
           <div class="film-play-btn">
             <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
           </div>
         </div>
-
-      </div>
+        <div class="film-card film-card--playable" data-video="assets/film/Shankar mahadevan.mp4">
+          <img class="film-poster" src="assets/film/thumbs/shankar-mahadevan-cover.jpg" alt="" loading="lazy" style="object-position: center 36%">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">08</span>
+              <span class="film-format-tag">Concert Film</span>
+            </div>
+            <div class="film-card-info">
+              <h3>Shankar Mahadevan Performance</h3>
+              <span class="film-sub">Mumbai, India</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+        <div class="film-card film-card--playable" data-video="assets/film/Biswa kalyan.mp4">
+          <img class="film-poster" src="assets/film/thumbs/biswa-kalyan-rath-cover.jpg" alt="" loading="lazy">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">09</span>
+              <span class="film-format-tag">Comedy Special</span>
+            </div>
+            <div class="film-card-info">
+              <h3>Biswa Kalyan Rath</h3>
+              <span class="film-sub">Comedy Show, Bangalore</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+        <div class="film-card film-card--playable" data-video="assets/film/when chai met toast.mp4">
+          <img class="film-poster" src="assets/film/thumbs/when-chai-met-toast-cover.jpg" alt="" loading="lazy" style="object-position: center 40%">
+          <video class="film-preview" muted loop playsinline preload="none"></video>
+          <div class="film-card-overlay">
+            <div class="film-card-top">
+              <span class="film-num">10</span>
+              <span class="film-format-tag">Concert Film</span>
+            </div>
+            <div class="film-card-info">
+              <h3>When Chai Met Toast</h3>
+              <span class="film-sub">Concert, Mumbai</span>
+            </div>
+          </div>
+          <div class="film-play-btn">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="25" stroke="white" stroke-opacity="0.7" stroke-width="1.5"/><polygon points="21,17 38,26 21,35" fill="white"/></svg>
+          </div>
+        </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1CM-Ak-SHJWCx_V8WcZqRDEQ7I800L1S5/preview">
+            <img class="film-poster" src="assets/film/thumbs/ipl-experience-cover.jpg" alt="" loading="lazy" style="object-position: center 38%">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Event film</span></div>
+              <div class="film-card-info"><h3>IPL Experience</h3><span class="film-sub">Indian Premier League</span></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1dgZjgxDV2-HqX4mhCUFx33wSpuoeu5F1/preview">
+            <img class="film-poster" src="assets/film/thumbs/ipl-gujarat-titans-cover.jpg" alt="" loading="lazy" style="object-position: center 52%">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Event film</span></div>
+              <div class="film-card-info"><h3>IPL: Gujarat Titans</h3><span class="film-sub">Indian Premier League</span></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+        </div>
+      </section>
+      <section class="film-shelf" aria-labelledby="additional-footage">
+        <h2 id="additional-footage">Additional footage</h2>
+        <div class="film-shelf-track" tabindex="0" aria-label="Additional footage">
+          <div class="film-card film-card--playable" data-type="iframe" data-video="https://drive.google.com/file/d/1ck7JDEcAhsYvJRU6L2rU9tfYUObfu5RH/preview">
+            <img class="film-poster" src="assets/film/thumbs/additional-footage-cover.jpg" alt="" loading="lazy">
+            <div class="film-card-overlay">
+              <div class="film-card-top"><span class="film-format-tag">Footage</span></div>
+              <div class="film-card-info"><h3>Additional footage</h3><span class="film-sub">IMG_2337</span></div>
+            </div>
+            <div class="film-play-btn" aria-hidden="true">▶</div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <section class="approach">
@@ -706,20 +854,19 @@
         <p class="col-title">Studio</p>
         <p class="studio-name">Swarnali Chakraborty</p>
         <p>India · worldwide</p>
-        <a href="tel:+919073196040">+91 90731 96040</a>
       </div>
       <div class="footer-col">
         <p class="col-title">Elsewhere</p>
         <a href="https://www.instagram.com/travelwithswarnali/" target="_blank" rel="noopener">@travelwithswarnali</a>
-        <p>Vimeo · on request</p>
-        <p>Behance · on request</p>
+        <a href="https://www.youtube.com/@travelwithswarnali" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/swarnali-chakraborty-7a0a82189/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
     <p class="footer-bottom">© 2026 — Swarnali Chakraborty · Shot on light &amp; memory</p>
   </footer>
 
   <!-- Video overlay -->
-  <div class="film-overlay" id="filmOverlay" inert role="dialog" aria-modal="true" aria-label="Film player">
+  <div class="film-overlay" id="filmOverlay" inert role="dialog" aria-label="Film player">
     <div class="film-overlay-inner">
       <button class="film-overlay-close" id="filmOverlayClose">✕ &nbsp;Close</button>
       <video id="filmOverlayVideo" controls playsinline></video>
@@ -727,6 +874,7 @@
   </div>
 
   <script src="script.js" defer></script>
+  <script src="drive-media.js"></script>
   <script>
     const overlay  = document.getElementById('filmOverlay');
     const overlayVideo = document.getElementById('filmOverlayVideo');
@@ -764,26 +912,44 @@
       if (event.matches) posterTransition?.cancel();
     });
 
-    document.querySelectorAll('.film-card--playable').forEach(card => {
-      const preview = card.querySelector('.film-preview');
+    function registerFilmCard(card) {
+      const poster = card.querySelector('.film-poster');
+      function usePosterFallback() {
+        if (poster.dataset.fallback) {
+          poster.src = poster.dataset.fallback;
+          delete poster.dataset.fallback;
+        } else {
+          poster.hidden = true;
+        }
+      }
+      poster.addEventListener('error', usePosterFallback);
+      if (poster.complete && !poster.naturalWidth && poster.currentSrc) usePosterFallback();
+      const preview = card.dataset.type === 'iframe' ? null : card.querySelector('.film-preview');
+      let previewTimer;
+      let loopTimer;
+
+      function stopPreview() {
+        clearTimeout(previewTimer);
+        clearInterval(loopTimer);
+        if (!preview?.hasAttribute('src')) return;
+        preview.pause();
+        preview.removeAttribute('src');
+        preview.load();
+      }
 
       /* Hover: play 3-sec looping silent preview */
       card.addEventListener('mouseenter', () => {
-        if (!preview || reduceMotion.matches) return;
-        preview.currentTime = 0;
-        preview.play().catch(() => {});
-
-        preview._loopTimer = setInterval(() => {
-          if (preview.currentTime >= 3) preview.currentTime = 0;
-        }, 100);
+        if (!preview || reduceMotion.matches || activeCard) return;
+        previewTimer = setTimeout(() => {
+          preview.src = card.dataset.video;
+          preview.play().catch(() => {});
+          loopTimer = setInterval(() => {
+            if (preview.currentTime >= 3) preview.currentTime = 0;
+          }, 100);
+        }, 180);
       });
-
-      card.addEventListener('mouseleave', () => {
-        if (!preview) return;
-        clearInterval(preview._loopTimer);
-        preview.pause();
-        preview.currentTime = 0;
-      });
+      card.addEventListener('mouseleave', stopPreview);
+      window.addEventListener('pagehide', stopPreview);
 
       /* Click: open full overlay */
       card.tabIndex = 0;
@@ -798,11 +964,7 @@
         activeCard = card;
         const poster = card.querySelector('.film-poster');
         const from = poster.getBoundingClientRect();
-        if (preview) {
-          clearInterval(preview._loopTimer);
-          preview.pause();
-          preview.currentTime = 0;
-        }
+        stopPreview();
 
         const inner = document.querySelector('.film-overlay-inner');
 
@@ -815,11 +977,12 @@
             iframe.allow = 'autoplay';
             inner.appendChild(iframe);
           }
+          iframe.title = card.querySelector('h3').textContent.trim();
           iframe.src = card.dataset.video;
           iframe.style.display = 'block';
         } else {
           const iframe = document.getElementById('filmOverlayIframe');
-          if (iframe) { iframe.style.display = 'none'; iframe.src = ''; }
+          if (iframe) { iframe.style.display = 'none'; iframe.src = 'about:blank'; }
           overlayVideo.style.display = 'block';
           overlayVideo.src = card.dataset.video;
           overlayVideo.load();
@@ -833,9 +996,130 @@
         movePoster(poster, from, player.getBoundingClientRect(), true);
         closeBtn.focus({ preventScroll: true });
       });
+    }
+
+    const categoryLinks = document.querySelector('.film-category-links');
+    const categoryBar = categoryLinks.parentElement;
+    const shelfControls = new Map();
+    let activeCategory;
+    let categoryFrame;
+
+    function updateFilmCategory() {
+      categoryFrame = undefined;
+      const marker = categoryBar.getBoundingClientRect().bottom + 35;
+      const links = [...categoryLinks.querySelectorAll('a')];
+      const current = links.findLast(link => {
+        const heading = document.getElementById(link.hash.slice(1));
+        return heading && heading.getBoundingClientRect().top <= marker;
+      });
+      if (current === activeCategory) return;
+      activeCategory?.removeAttribute('aria-current');
+      activeCategory = current;
+      if (current) {
+        current.setAttribute('aria-current', 'location');
+        const box = current.getBoundingClientRect();
+        const bounds = categoryLinks.getBoundingClientRect();
+        if (box.left < bounds.left || box.right > bounds.right) {
+          categoryLinks.scrollLeft += box.left + box.width / 2 - bounds.left - bounds.width / 2;
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (categoryFrame === undefined) categoryFrame = requestAnimationFrame(updateFilmCategory);
+    }, { passive: true });
+
+    function enableFilmShelf(section) {
+      const heading = section.querySelector('h2');
+      const track = section.querySelector('.film-shelf-track');
+      const row = document.createElement('div');
+      const controls = document.createElement('div');
+      row.className = 'film-shelf-heading';
+      controls.className = 'film-shelf-controls';
+      track.id = heading.id + '-track';
+
+      const [previous, next] = [-1, 1].map(direction => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = direction < 0 ? '‹' : '›';
+        button.setAttribute('aria-label', (direction < 0 ? 'Previous ' : 'Next ') + heading.textContent + ' films');
+        button.setAttribute('aria-controls', track.id);
+        button.addEventListener('click', () => track.scrollBy({
+          left: direction * track.clientWidth * .86,
+          behavior: reduceMotion.matches ? 'instant' : 'smooth'
+        }));
+        controls.append(button);
+        return button;
+      });
+      function refresh() {
+        const max = track.scrollWidth - track.clientWidth;
+        controls.hidden = max <= 2;
+        previous.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      }
+      heading.before(row);
+      row.append(heading, controls);
+      track.addEventListener('scroll', refresh, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(track);
+      shelfControls.set(track, refresh);
+      refresh();
+    }
+
+    document.querySelectorAll('.film-shelf').forEach(enableFilmShelf);
+    updateFilmCategory();
+
+    document.querySelectorAll('.film-card--playable').forEach(registerFilmCard);
+    const syncShelves = new Set(['documentary-travel', 'underwater-films', 'commercial',
+      'corporate', 'live-performances', 'wedding-films']);
+
+    function createWeddingShelf() {
+      const section = document.createElement('section');
+      section.className = 'film-shelf';
+      section.setAttribute('aria-labelledby', 'wedding-films');
+      const heading = document.createElement('h2');
+      heading.id = 'wedding-films';
+      heading.textContent = 'Wedding';
+      const track = document.createElement('div');
+      track.className = 'film-shelf-track';
+      track.tabIndex = 0;
+      track.setAttribute('aria-label', 'Wedding films');
+      section.append(heading, track);
+      document.querySelector('.films-grid-wrap').append(section);
+      const link = document.createElement('a');
+      link.href = '#wedding-films';
+      link.textContent = 'Wedding';
+      categoryLinks.append(link);
+      enableFilmShelf(section);
+      return track;
+    }
+
+    syncDriveMedia('videos', items => {
+      const existing = new Set([...document.querySelectorAll('.film-card[data-video]')].map(card => card.dataset.video));
+      for (const { id, name, category } of items) {
+        if (!syncShelves.has(category)) continue;
+        const video = 'https://drive.google.com/file/d/' + id + '/preview';
+        if (existing.has(video)) continue;
+        let track = document.getElementById(category)?.closest('.film-shelf')?.querySelector('.film-shelf-track');
+        if (!track && category === 'wedding-films') track = createWeddingShelf();
+        if (!track?.matches('.film-shelf-track')) continue;
+        existing.add(video);
+        const card = document.createElement('div');
+        card.className = 'film-card film-card--playable';
+        card.dataset.type = 'iframe';
+        card.dataset.video = video;
+        card.innerHTML = '<img class="film-poster" alt="" loading="lazy" decoding="async">' +
+          '<div class="film-card-overlay"><div class="film-card-info"><h3></h3></div></div>' +
+          '<div class="film-play-btn" aria-hidden="true">▶</div>';
+        card.querySelector('h3').textContent = name;
+        registerFilmCard(card);
+        card.querySelector('img').src = driveThumbnail(id, 800);
+        track.append(card);
+        shelfControls.get(track)?.();
+      }
     });
 
-    function closeOverlay() {
+
+    function closeOverlay(restoreFocus = true) {
       if (!activeCard) return;
       const card = activeCard;
       activeCard = null;
@@ -847,16 +1131,25 @@
       overlay.classList.remove('open');
       overlay.inert = true;
       overlayVideo.pause();
-      overlayVideo.src = '';
+      overlayVideo.removeAttribute('src');
+      overlayVideo.load();
       const iframe = document.getElementById('filmOverlayIframe');
-      if (iframe) { iframe.src = ''; iframe.style.display = 'none'; }
+      if (iframe) { iframe.src = 'about:blank'; iframe.style.display = 'none'; }
       overlayVideo.style.display = 'block';
       document.body.style.overflow = '';
-      card.focus({ preventScroll: true });
-      movePoster(poster, from, poster.getBoundingClientRect(), false);
+      if (restoreFocus) {
+        card.focus({ preventScroll: true });
+        movePoster(poster, from, poster.getBoundingClientRect(), false);
+      } else {
+        posterTransition?.cancel();
+      }
     }
 
-    closeBtn.addEventListener('click', closeOverlay);
+    closeBtn.addEventListener('click', () => closeOverlay());
+    document.querySelector('.site-header').addEventListener('click', event => {
+      if (event.target.closest('a[href]')) closeOverlay(false);
+    });
+    window.addEventListener('pagehide', () => closeOverlay(false));
     overlay.addEventListener('click', e => { if (e.target === overlay) closeOverlay(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(); });
   </script>

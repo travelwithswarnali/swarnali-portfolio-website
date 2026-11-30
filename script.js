@@ -4,35 +4,37 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ─── INTRO SOUND — plays once per session on page load ─── */
-  if (!sessionStorage.getItem('introSoundPlayed')) {
-    const introSound = new Audio('assets/sound/intro.mp3');
-    introSound.volume = 0.5;
-    const playSound = () => {
+  if (!document.body.classList.contains('editorial-home')) {
+    /* ─── INTRO SOUND — plays once per session on page load ─── */
+    if (!sessionStorage.getItem('introSoundPlayed')) {
+      const introSound = new Audio('assets/sound/intro.mp3');
+      introSound.volume = 0.5;
+      const playSound = () => {
+        introSound.play().then(() => {
+          sessionStorage.setItem('introSoundPlayed', '1');
+        }).catch(() => {});
+        document.removeEventListener('click', playSound);
+        document.removeEventListener('keydown', playSound);
+      };
       introSound.play().then(() => {
         sessionStorage.setItem('introSoundPlayed', '1');
-      }).catch(() => {});
-      document.removeEventListener('click', playSound);
-      document.removeEventListener('keydown', playSound);
-    };
-    introSound.play().then(() => {
-      sessionStorage.setItem('introSoundPlayed', '1');
-    }).catch(() => {
-      // Browser blocked autoplay — wait for first interaction
-      document.addEventListener('click', playSound, { once: true });
-      document.addEventListener('keydown', playSound, { once: true });
+      }).catch(() => {
+        // Browser blocked autoplay — wait for first interaction
+        document.addEventListener('click', playSound, { once: true });
+        document.addEventListener('keydown', playSound, { once: true });
+      });
+    }
+
+    /* ─── SHUTTER CLICK SOUND — plays on every click ─── */
+    const shutterBase = new Audio('assets/sound/intro.mp3');
+    shutterBase.volume = 0.35;
+
+    document.addEventListener('click', () => {
+      const shot = shutterBase.cloneNode();
+      shot.volume = 0.35;
+      shot.play().catch(() => {});
     });
   }
-
-  /* ─── SHUTTER CLICK SOUND — plays on every click ─── */
-  const shutterBase = new Audio('assets/sound/intro.mp3');
-  shutterBase.volume = 0.35;
-
-  document.addEventListener('click', () => {
-    const shot = shutterBase.cloneNode();
-    shot.volume = 0.35;
-    shot.play().catch(() => {});
-  });
 
   /* ─── CURSOR INVERSION CIRCLE ─── */
   const cursor = document.getElementById('cursorCircle');
@@ -174,15 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  /* ─── PAGE LOADER CLEANUP ─── */
-  const loader = document.getElementById('pageLoader');
-  if (loader) {
-    setTimeout(() => {
-      loader.style.display = 'none';
-    }, 2000);
-  }
-
-
   /* ─── HEADER SCROLL EFFECT ─── */
   const header = document.querySelector('.site-header');
   let lastScroll = 0;
@@ -200,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ─── SMOOTH ANCHOR LINKS ─── */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    if (anchor.closest('.film-category-nav')) return;
     anchor.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.querySelector(anchor.getAttribute('href'));
@@ -227,8 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
   'use strict';
 
-  /* Images that animate their own opacity elsewhere — never touch these */
-  var SKIP = '.fest-gallery-main-img';
+  /* Portfolio galleries use native lazy loading, including after vertical or horizontal scrolling. */
+  var SKIP = '.archive-tile img, .archive-spine-cover img, .archive-story-track img, .carousel-card img, .film-poster';
   var SAFETY_MS = 8000;   /* last resort if no load/error ever fires */
   var DECODE_MS = 400;    /* max wait on decode() before revealing anyway */
 
@@ -381,8 +375,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const chapters = document.querySelectorAll([
     '.home-about-left', '.home-about-right', '.scroll-reel-hud', '.home-explore .explore-link',
     '.film-card .film-card-info', '.approach-text', '.approach-specs',
-    '.carousel-label', '.carousel-nav', '.mj-cases-head', '.mj-case-img',
-    '.oh-header', '.oh-item', '.contact-details .detail-row', '.contact-form .form-group',
+    '.carousel-label', '.carousel-nav',
+    '.contact-details .detail-row', '.contact-form .form-group',
+    '.editorial-process li', '.editorial-journey img', '.image-archive-heading',
     '.cta h3', '.footer-grid > *'
   ].join(', '));
 
@@ -390,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.filter(entry => entry.isIntersecting).forEach(({ target }, index) => {
       observer.unobserve(target);
       if (target.contains(document.activeElement)) return;
-      const image = target.matches('.home-about-right, .mj-case-img');
+      const image = target.matches('.home-about-right');
       animate(target, [
         { clipPath: image ? 'inset(100% 0 0 0)' : 'inset(0 0 85% 0)', translate: '0 1.4rem' },
         { clipPath: 'inset(0)', translate: '0 0' }

@@ -25,216 +25,160 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lexend+Deca:wght@400..700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 
   <style>
-    /* ── Contact layout ── */
     .contact-wrap {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 140px 40px 96px;
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 120px;
+      grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+      grid-template-areas: "intro form" "details form" "process process";
       align-items: start;
+      align-content: center;
+      gap: 24px clamp(28px, 6vw, 100px);
+      max-width: 1440px;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: clamp(96px, 13vh, 145px) clamp(20px, 5vw, 80px) 36px;
     }
 
-    /* ── Left: info ── */
+    .contact-hero-copy { grid-area: intro; }
+    .contact-info { grid-area: details; min-width: 0; }
+    .contact-form { grid-area: form; min-width: 0; }
+    .contact-process { grid-area: process; }
+
     .contact-info-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 32px;
+      font: 500 .7rem var(--font-mono);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
     }
 
     .contact-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-size: clamp(2.4rem, 4.3vw, 4.9rem);
       font-weight: 400;
-      line-height: 1.0;
-      letter-spacing: -0.02em;
-      margin-bottom: 40px;
+      line-height: .99;
+      letter-spacing: -.048em;
     }
 
     .contact-heading em { font-style: italic; color: var(--primary); }
 
     .contact-details {
       display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: .55rem clamp(.8rem, 2vw, 2rem);
+      margin-top: .1rem;
+      padding: .65rem 0;
+      border-top: 1px solid var(--border-solid);
     }
 
     .detail-row {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
+      gap: .14rem;
+      min-width: 0;
+      padding: .25rem 0;
     }
 
-    .detail-row:first-child { border-top: 1px solid var(--border); }
-
-    .detail-label {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.3em;
+    .detail-label, .form-group label {
+      font: 500 .64rem/1.2 var(--font-mono);
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: oklch(0.45 0.015 65);
+      color: var(--muted);
     }
 
     .detail-value {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      letter-spacing: 0.05em;
       color: var(--fg);
-      transition: color 0.3s ease;
+      font: .77rem/1.4 var(--font-body);
+      overflow-wrap: anywhere;
     }
 
-    a.detail-value:hover { color: var(--primary); }
-
-    .availability-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: oklch(0.72 0.15 150);
-      border: 1px solid oklch(0.72 0.15 150 / 0.3);
-      padding: 8px 16px;
-    }
-
-    .availability-badge .avail-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: oklch(0.72 0.15 150);
-      animation: pulseDot 2s ease-in-out infinite;
-    }
-
-    /* ── Right: form ── */
-    .contact-form {
-      padding-top: 4px;
-    }
+    a.detail-row, a.detail-value { cursor: pointer; }
+    a.detail-value:hover,
+    a.detail-row:is(:hover, :focus-visible) .detail-value { color: var(--primary); }
 
     .form-group {
-      margin-bottom: 0;
-      border-bottom: 1px solid var(--border);
+      min-width: 0;
+      border-bottom: 1px solid var(--border-solid);
     }
+    .form-group:focus-within { border-color: var(--primary); }
+    .form-group label { display: block; padding: 9px 0 3px; }
 
-    .form-group:first-of-type {
-      border-top: 1px solid var(--border);
-    }
-
-    .form-group label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: oklch(0.45 0.015 65);
-      padding: 16px 0 6px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .form-group :is(input, textarea) {
       display: block;
       width: 100%;
       background: transparent;
-      border: none;
-      outline: none;
+      border: 0;
       color: var(--fg);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.5;
-      padding: 0 0 16px;
-      resize: none;
-      appearance: none;
-      -webkit-appearance: none;
+      font: 400 1rem/1.35 var(--font-body);
+      padding: 4px 0 8px;
     }
 
-    .form-group select {
-      cursor: none;
-    }
-
-    .form-group select option {
-      background: oklch(0.17 0.014 50);
-      color: var(--fg);
-    }
-
-    .form-group input::placeholder,
-    .form-group textarea::placeholder {
-      color: oklch(0.4 0.015 60);
-    }
-
-    .form-group textarea {
-      min-height: 120px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 40px;
-    }
-
-    .form-row .form-group {
-      border-right: none;
-    }
+    .form-group :is(input, textarea):focus { outline: none; }
+    .form-group :is(input, textarea)::placeholder { color: var(--muted); }
+    .form-group textarea { min-height: 76px; resize: vertical; }
 
     .form-submit {
-      margin-top: 40px;
+      margin-top: .9rem;
       display: flex;
       align-items: center;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: .45rem 1rem;
     }
 
     .submit-btn {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      padding: 16px 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .65rem 1rem;
+      border: 1px solid var(--primary);
       background: var(--primary);
       color: var(--bg);
-      border: 1px solid var(--primary);
-      cursor: none;
-      transition: all 0.4s ease;
+      font: 500 .73rem/1.2 var(--font-mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
+    .nudge-icon { width: 1.45rem; height: 1.15rem; flex: none; }
+    .submit-btn:is(:hover, :focus-visible) { background: transparent; color: var(--primary); }
+    #contact-draft { text-decoration: underline; }
+    .contact-form [hidden] { display: none !important; }
+    .nudge-thanks {
+      margin: 0 0 .65rem;
+      color: var(--fg);
+      font: 400 clamp(2rem, 4vw, 3.25rem)/1.05 var(--font-display, Georgia, serif);
+      animation: nudge-thanks-in 420ms ease-out both;
+    }
+    @keyframes nudge-thanks-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nudge-thanks { animation: none; }
+    }
+    .form-status:not(:empty) { margin-top: .55rem; }
+    .submit-btn:disabled { opacity: .65; cursor: wait; }
+    .form-note { font: .71rem/1.4 var(--font-body); color: var(--muted); }
 
-    .submit-btn:hover {
-      background: transparent;
+    .contact-process {
+      border-top: 1px solid var(--border-solid);
+      padding-top: .55rem;
+    }
+    .contact-process summary {
+      width: fit-content;
+      padding: .35rem 0;
       color: var(--primary);
+      cursor: pointer;
+      font-size: .83rem;
     }
-
-    .form-note {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: oklch(0.4 0.015 60);
+    .contact-process .editorial-process {
+      margin-top: .7rem;
+      padding: 1rem;
     }
-
-    /* ══════════════════════════════════════════════
-       CONTACT OPENER — short global map animation
-       A wireframe globe: rings draw, routes sweep,
-       pins land. Runs once, then settles.
-    ══════════════════════════════════════════════ */
-    .contact-hero {
-      position: relative;
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 156px 40px 0;
-      min-height: 46vh;
-      display: flex;
-      align-items: center;
-    }
+    .contact-process .editorial-process ol { margin-top: 0; }
 
     /* ── Globe as a fixed, full-screen backdrop ── */
     .cg-bg {
@@ -256,7 +200,7 @@
     .cg-svg  { width: 100%; height: auto; display: block; overflow: visible; }
 
     /* Everything else floats above it */
-    .site-header, main, .site-footer { position: relative; z-index: 2; }
+    main, .site-footer { position: relative; z-index: 2; }
 
     /* Dimmed for background duty — the routes stay the brightest thing */
     .cg-ocean  { fill: oklch(0.145 0.014 52); stroke: rgba(212,162,73,0.16); stroke-width: 0.7; }
@@ -306,33 +250,25 @@
     .cg-on.cg-play .cg-markers { opacity: 1; transition: opacity 0.7s ease 0.75s; }
 
     .contact-lede {
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 1.7vw, 1.35rem);
-      font-weight: 300;
-      font-style: italic;
-      color: oklch(0.68 0.02 70);
-      line-height: 1.6;
-      max-width: 46ch;
-      margin-top: 24px;
+      margin-top: .95rem;
+      color: var(--muted);
+      font: italic 500 clamp(1.25rem, 2vw, 1.8rem)/1.2 var(--font-display);
     }
 
-    .contact-hero .contact-heading { margin-bottom: 0; }
+    .contact-lede em { color: var(--fg); font-style: inherit; }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 760px) {
       .contact-wrap {
-        grid-template-columns: 1fr;
-        gap: 64px;
-        padding: 120px 24px 80px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "form" "details" "process";
+        align-content: start;
+        gap: 14px;
+        padding: 94px 18px 22px;
       }
-      .contact-hero {
-        padding: 124px 24px 0;
-        min-height: 38vh;
-      }
+      .contact-heading { font-size: clamp(1.8rem, 7vw, 3rem); }
+      .contact-lede { margin-top: .65rem; }
+      .contact-details { column-gap: 1rem; }
       .cg-wrap { width: min(118vh, 118vw); }
-    }
-
-    @media (max-width: 768px) {
-      .form-row { grid-template-columns: 1fr; }
     }
 
     /* Reduced motion: JS never adds .cg-on, so the globe simply renders
@@ -344,7 +280,7 @@
     }
   </style>
 </head>
-<body>
+<body class="contact-page">
 
   <!-- Globe backdrop — fixed behind the whole page -->
   <div class="cg-bg" id="cgBg" aria-hidden="true">
@@ -368,16 +304,12 @@
 
   <div id="cursorCircle" class="cursor-circle"></div>
 
-  <div id="pageLoader" class="page-loader">
-    <span>Loading reel...</span>
-  </div>
-
   <div class="viewfinder" id="viewfinder">
     <div class="vf-corner tl"></div>
     <div class="vf-corner tr"></div>
     <div class="vf-corner bl"></div>
     <div class="vf-corner br"></div>
-    <div class="vf-rec"><span class="rec-dot"></span> REC <span class="vf-timecode">00:00:00:00</span></div>
+    <div class="vf-rec"><span class="rec-dot" aria-hidden="true"></span> Roll No. 24 <span class="vf-timecode">00:00:00:00</span></div>
     <div class="vf-top-right"><span>XAVC S 4K</span><span>24p</span><span>120Mbps</span></div>
     <div class="vf-center"></div>
     <div class="vf-af">MF</div>
@@ -393,13 +325,13 @@
 
   <header class="site-header">
     <a href="index.html" class="logo logo-rec">
-      <span class="rec-dot"></span> REC
+      <span class="rec-dot" aria-hidden="true"></span> Roll No. 24
     </a>
     <nav>
       <ul class="nav-links">
-        <li><a href="index.html">Index</a></li>
+        <li><a href="index.html">Home</a></li>
         <li><a href="films.html">Films</a></li>
-        <li><a href="festivals.html">Festivals</a></li>
+        <li><a href="festivals.html">Images</a></li>
         <li><a href="journey.html">Journey</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
@@ -409,34 +341,55 @@
 
   <main>
 
-    <!-- ═══════════ OPENER: global map animation ═══════════ -->
-    <section class="contact-hero">
+    <section class="contact-wrap" aria-labelledby="contact-title">
       <div class="contact-hero-copy">
         <p class="contact-info-label">Get in touch</p>
-        <h1 class="contact-heading">
-          Available for 2026<br>bookings <em>globally.</em>
+        <h1 class="contact-heading" id="contact-title">
+          Let’s grab a <em>coffee.</em>
         </h1>
         <p class="contact-lede">
-          International projects and collaborations welcome — festival
-          coverage, brand films and commercial campaigns.
+          Or a <em>chai.</em> We don’t judge.
         </p>
       </div>
-    </section>
 
-    <div class="contact-wrap">
+      <form class="contact-form" name="enquiry" method="post" action="/api/contact" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="email">Your email</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="254"
+            placeholder="you@example.com" pattern=".+@.+\..+" aria-describedby="contact-privacy" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30"
+            placeholder="+91" pattern="\+?(?=(?:\D*\d){7,15}\D*$)[0-9 \(\)\.\-]+"
+            title="Use 7 to 15 digits. A leading +, spaces, parentheses, dots and hyphens are allowed."
+            aria-describedby="contact-privacy" />
+        </div>
+        <div class="form-group">
+          <label for="message">What’s on your mind? (optional)</label>
+          <textarea id="message" name="message" placeholder="A line about what you’d like to make." rows="2" maxlength="500"></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="submit-btn">
+            Send a nudge
+            <svg class="nudge-icon" viewBox="0 0 26 20" fill="none" stroke="currentColor"
+              stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8.5h3l3.7-4a2.3 2.3 0 0 1 3.1-.3l3 2.3h6.6a1.6 1.6 0 0 1 0 3.2h-7.2l.8 1.2a1.4 1.4 0 0 1-.8 2.1 1.5 1.5 0 0 1-1.1 2.1 1.4 1.4 0 0 1-1.4 1.5h-3a5.1 5.1 0 0 1-3.9-1.8L5 14H3m0-6.5V15"/>
+            </svg>
+          </button>
+          <span class="form-note" id="contact-privacy">Enter an email or phone number so I can reply.</span>
+        </div>
+        <p class="form-note form-status" id="contact-status" role="status"></p>
+        <a class="form-note" id="contact-draft" target="_blank" rel="noopener noreferrer" hidden>Open Gmail draft →</a>
+      </form>
 
-      <!-- Left column: info -->
-      <div class="contact-info reveal">
+      <div class="contact-info">
 
         <div class="contact-details">
-          <div class="detail-row">
+          <a href="mailto:Travelwithswarnali@gmail.com" class="detail-row">
             <span class="detail-label">Email</span>
-            <a href="mailto:Travelwithswarnali@gmail.com" class="detail-value">Travelwithswarnali@gmail.com</a>
-          </div>
-          <div class="detail-row">
-            <span class="detail-label">Phone</span>
-            <a href="tel:+919073196040" class="detail-value">+91 90731 96040</a>
-          </div>
+            <span class="detail-value">Travelwithswarnali@gmail.com</span>
+          </a>
           <div class="detail-row">
             <span class="detail-label">Instagram</span>
             <a href="https://www.instagram.com/travelwithswarnali/" target="_blank" rel="noopener" class="detail-value">@travelwithswarnali</a>
@@ -447,63 +400,21 @@
           </div>
         </div>
 
-        <div class="availability-badge">
-          <span class="avail-dot"></span>
-          Open for international projects
-        </div>
       </div>
-
-      <!-- Right column: form -->
-      <form class="contact-form reveal" name="enquiry" onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-          </div>
+      <details class="contact-process">
+        <summary>How does it work?</summary>
+        <div class="editorial-process">
+          <ol>
+            <li><h3>Brief</h3><p>Tell me what you want to make, who it’s for, and when it needs to land.</p></li>
+            <li><h3>Budget</h3><p>We agree on the scope, schedule, and deliverables.</p></li>
+            <li><h3>Pre-production</h3><p>We plan the story, locations, shoot schedule, and crew.</p></li>
+            <li><h3>Production</h3><p>I capture the footage and photographs we need to tell the story.</p></li>
+            <li><h3>Post-production</h3><p>We review the edit, then refine the colour, sound, and finishing details.</p></li>
+            <li><h3>Delivery</h3><p>You receive the agreed final files and formats.</p></li>
+          </ol>
         </div>
-
-        <div class="form-group">
-          <label for="project">Project type</label>
-          <select id="project" name="project" required>
-            <option value="" disabled selected>Select a category</option>
-            <option value="festival">Festival Coverage</option>
-            <option value="brand-film">Brand Film</option>
-            <option value="commercial">Commercial / Brand Campaign</option>
-            <option value="lookbook">Lookbook / Editorial</option>
-            <option value="product">Product Photography</option>
-            <option value="documentary">Documentary</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="budget">Approximate budget</label>
-          <select id="budget" name="budget">
-            <option value="" disabled selected>Select a range</option>
-            <option value="under-1l">Under ₹1L</option>
-            <option value="1l-3l">₹1L – ₹3L</option>
-            <option value="3l-6l">₹3L – ₹6L</option>
-            <option value="above-6l">Above ₹6L</option>
-            <option value="discuss">Prefer to discuss</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="message">Tell me about the project</label>
-          <textarea id="message" name="message" placeholder="Dates, location, brief — anything that helps." rows="5"></textarea>
-        </div>
-
-        <div class="form-submit">
-          <button type="submit" class="submit-btn">Send enquiry →</button>
-          <span class="form-note">Usually replies within 48 hrs</span>
-        </div>
-      </form>
-
-    </div>
+      </details>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -516,13 +427,12 @@
         <p class="col-title">Studio</p>
         <p class="studio-name">Swarnali Chakraborty</p>
         <p>India · worldwide</p>
-        <a href="tel:+919073196040">+91 90731 96040</a>
       </div>
       <div class="footer-col">
         <p class="col-title">Elsewhere</p>
         <a href="https://www.instagram.com/travelwithswarnali/" target="_blank" rel="noopener">@travelwithswarnali</a>
-        <p>Vimeo · on request</p>
-        <p>Behance · on request</p>
+        <a href="https://www.youtube.com/@travelwithswarnali" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/swarnali-chakraborty-7a0a82189/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
     <p class="footer-bottom">© 2026 — Swarnali Chakraborty · Shot on light &amp; memory</p>
@@ -721,14 +631,56 @@
       obs.observe(wrap);
     })();
 
-    function handleSubmit(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('.submit-btn');
-      btn.textContent = 'Sent ✓';
-      btn.style.background = 'transparent';
-      btn.style.color = 'oklch(0.72 0.15 150)';
-      btn.style.borderColor = 'oklch(0.72 0.15 150 / 0.4)';
-      btn.disabled = true;
+    document.getElementById('phone').addEventListener('input', () => {
+      document.getElementById('email').setCustomValidity('');
+    });
+    document.getElementById('email').addEventListener('input', (event) => {
+      event.currentTarget.setCustomValidity('');
+    });
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      const status = document.getElementById('contact-status');
+      const draft = document.getElementById('contact-draft');
+      const fields = new FormData(form);
+      const email = fields.get('email').trim();
+      const phone = fields.get('phone').trim();
+      if (!email && !phone) {
+        form.elements.email.setCustomValidity('Enter an email or phone number so I can reply.');
+        form.elements.email.reportValidity();
+        return;
+      }
+      const message = fields.get('message').trim();
+      const contactLines = [];
+      if (email) contactLines.push('Reply to: ' + email);
+      if (phone) contactLines.push('Phone: ' + phone);
+      draft.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=travelwithswarnali%40gmail.com&su=' + encodeURIComponent('Let’s work together | Travel with Swarnali')
+        + '&body=' + encodeURIComponent([...contactLines, '', message || 'Hi Swarnali, let’s grab a coffee!'].join('\r\n'));
+      if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+        status.textContent = 'The local preview can open a Gmail draft. For direct sending, use travelwithswarnali.in/contact.';
+        draft.hidden = false;
+        return;
+      }
+      draft.hidden = true;
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: fields });
+        const result = await response.json();
+        if (!response.ok || result.sent !== true) throw new Error('Delivery failed');
+        form.reset();
+        form.querySelectorAll('.form-group, .form-submit').forEach(field => { field.hidden = true; });
+        status.classList.add('nudge-thanks');
+        status.textContent = 'Thank you for reaching out.';
+        draft.hidden = false;
+      } catch {
+        status.textContent = 'Your nudge couldn’t be sent here. You can send it from Gmail.';
+        draft.hidden = false;
+      } finally {
+        button.disabled = false;
+      }
     }
   </script>
 </body>
