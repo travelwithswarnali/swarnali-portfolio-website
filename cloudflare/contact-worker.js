@@ -91,6 +91,8 @@ function mountNudge() {
 async function renderContact() {
   const upstream = await fetch('https://swarnali-portfolio-website.pages.dev/contact');
   if (!upstream.ok) return new Response('Contact page temporarily unavailable', { status: 502 });
+  // The current Pages build already includes the complete nudge form.
+  if ((await upstream.clone().text()).includes('action="/api/contact"')) return upstream;
   return new HTMLRewriter()
     .on('.contact-heading', { element(el) { el.setInnerContent('Let’s grab a <em>coffee.</em>', { html: true }); } })
     .on('.contact-lede', { element(el) { el.setInnerContent('Or a chai. We don’t judge.'); } })
